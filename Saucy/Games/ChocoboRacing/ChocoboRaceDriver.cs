@@ -53,7 +53,8 @@ internal static unsafe class ChocoboRaceDriver
     private const float CaltropTrackRange = 15f; // yalms: racers this close have their gap along the track followed
     private const float MinOpeningSpeed = 0.3f;  // yalms a second: a racer ahead pulling away this fast is not dodged
     private const float CaltropClearance = 7f;   // yalms across the track to keep from that racer; the ring reached at least 5
-    private const float CaltropReach = 5f;       // yalms: this chocobo's own Briar Caltrop is only used with a racer this close...
+    private const float CaltropReach = 4f;       // yalms: this chocobo's own Briar Caltrop is only used with a racer this close
+                                                 // (the ring caught one 3.3 away; one 4.8 away when it was used drifted out)...
     private const float KeepingPace = 1f;        // ...whose gap along the track changes slower than this, in yalms a second
     private const float PassedBy = 1.5f; // yalms past the racer at which the pass is over
     private const float CrowdRange = 10f;
@@ -93,6 +94,7 @@ internal static unsafe class ChocoboRaceDriver
     private const uint SuperSprint = 1058;
     private const uint Lamed = 633;
     private const uint Distracted = 635;
+    private const uint ChocoAether = 4;
     private const float CofferClearRange = 25f; // yalms before a treasure coffer to use the held item
     private const float CofferOpenedRange = 6f; // yalms: a coffer this close is the one being opened (the item comes about 4 out)
     private const float NarrowTrackWidth = 6f; // yalms between the outer lanes below which the track counts as narrow
@@ -169,7 +171,13 @@ internal static unsafe class ChocoboRaceDriver
     // For the race log: jumps since the log last took them, as want:distance when Saucy decides to jump (distance to the
     // coffer in yalms, straight line) and sent when the jump goes to the game.
     internal static readonly List<string> Jumps = [];
+
+    // For the race log: the purple or red panel or hazard being dodged now, as panel:dodge:gap:apart, with where across
+    // the track the panel and the lane picked to dodge it are (in lanes), how far ahead the panel is along the track and
+    // how far across the track the dodge lane is from it, both in yalms.
+    public static string Dodge { get; private set; } = "";
     private static bool pickupInAir;
+    private static bool abilityUsed; // an ability was used since the race began or the last Choco Aether, so one can be used again
 
     private static string steerReason = "";
 
@@ -277,6 +285,8 @@ internal static unsafe class ChocoboRaceDriver
         commitment = null;
         steeringForPickup = false;
         pickupInAir = false;
+        abilityUsed = false;
+        Dodge = "";
         pickup = null;
         Pickup = "";
         insideLane = -1;
@@ -902,6 +912,7 @@ internal static unsafe class ChocoboRaceDriver
                 Lateral: ChocoboRaceTrack.TryGetLateral(lanes, objects[t.Index].Position, out var l) ? Math.Clamp(l, 0f, last) : t.Lane))
             .ToList();
 
+        Dodge = "";
         if (ahead.Count == 0)
         {
             commitment = null;
@@ -909,6 +920,7 @@ internal static unsafe class ChocoboRaceDriver
         else
         {
             var next = ahead[0];
+            var laneWidth = ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position);
             if (commitment is { } kept && kept.Id == next.Id)
             {
                 committed = true;
@@ -917,11 +929,13 @@ internal static unsafe class ChocoboRaceDriver
                     // A hazard can move into the lane picked to dodge it: pick again from where it is now.
                     if (next.Moves && MathF.Abs(kept.DodgeLane - next.Lateral) < BadPanelClearance)
                     {
-                        var redodge = DodgeLane((int)MathF.Round(next.Lateral), (int)MathF.Round(lateral), last);
+                        var redodge = DodgeLane((int)MathF.Round(next.Lateral), lateral, last, next.Gap, NextPickupLateral(ahead, 1));
                         commitment = kept with { DodgeLane = redodge };
+                        LogDodge(next.Lateral, redodge, next.Gap, laneWidth);
                         return ChocoboRaceTrack.GetLaneLateral(lanes, redodge, Player.Position);
                     }
 
+                    LogDodge(next.Lateral, kept.DodgeLane, next.Gap, laneWidth);
                     return ChocoboRaceTrack.GetLaneLateral(lanes, kept.DodgeLane, Player.Position);
                 }
 
@@ -932,9 +946,10 @@ internal static unsafe class ChocoboRaceDriver
             commitment = null;
             if (next.Bad && MathF.Abs(next.Lateral - lateral) < BadPanelClearance)
             {
-                var dodge = DodgeLane((int)MathF.Round(next.Lateral), (int)MathF.Round(lateral), last);
+                var dodge = DodgeLane((int)MathF.Round(next.Lateral), lateral, last, next.Gap, NextPickupLateral(ahead, 1));
                 commitment = (next.Id, true, dodge);
                 committed = true;
+                LogDodge(next.Lateral, dodge, next.Gap, laneWidth);
                 return ChocoboRaceTrack.GetLaneLateral(lanes, dodge, Player.Position);
             }
 
@@ -1028,15 +1043,36 @@ internal static unsafe class ChocoboRaceDriver
         if (after.Bad)
         {
             return MathF.Abs(after.Lateral - lateral) < BadPanelClearance
-                ? ChocoboRaceTrack.GetLaneLateral(lanes, DodgeLane((int)MathF.Round(after.Lateral), (int)MathF.Round(lateral), last), Player.Position)
+                ? ChocoboRaceTrack.GetLaneLateral(lanes, DodgeLane((int)MathF.Round(after.Lateral), lateral, last, after.Gap, NextPickupLateral(ahead, 2)), Player.Position)
                 : null;
         }
 
         return after.Gap >= MathF.Abs(after.Lateral - lateral) * TrackPerLaneChange ? after.Lateral : null;
     }
 
-    private static int DodgeLane(int panelLane, int currentLane, int last)
+    // The first panel or coffer after the object at `from`, across the track in lanes, or null when none is in range.
+    private static float? NextPickupLateral(List<(float Gap, float Distance, bool InAir, ulong Id, bool Bad, bool Moves, float Lateral)> ahead, int from)
     {
+        for (var i = from; i < ahead.Count; i++)
+        {
+            if (!ahead[i].Bad)
+            {
+                return ahead[i].Lateral;
+            }
+        }
+
+        return null;
+    }
+
+    private static void LogDodge(float panel, int dodge, float gap, float laneWidth) =>
+        Dodge = FormattableString.Invariant($"{panel:F2}:{dodge}:{gap:F1}:{MathF.Abs(dodge - panel) * laneWidth:F1}");
+
+    // A lane clear of the purple or red panel: the one nearest the chocobo, or with a panel or coffer after it, the one
+    // nearest that pickup that the chocobo can still reach before the panel. Dodging a panel to one edge left a gold
+    // coffer 29 yalms on at the other edge out of reach.
+    private static int DodgeLane(int panelLane, float lateral, int last, float gap, float? toward)
+    {
+        var currentLane = (int)MathF.Round(lateral);
         var best = -1;
         for (var lane = 0; lane <= last; lane++)
         {
@@ -1053,7 +1089,28 @@ internal static unsafe class ChocoboRaceDriver
             }
         }
 
-        return best >= 0 ? best : panelLane * 2 <= last ? last : 0;
+        if (best < 0)
+        {
+            return panelLane * 2 <= last ? last : 0;
+        }
+
+        if (toward is not { } pickup)
+        {
+            return best;
+        }
+
+        var reach = gap / TrackPerLaneChange;
+        var nearPickup = best;
+        for (var lane = 0; lane <= last; lane++)
+        {
+            if (Math.Abs(lane - panelLane) >= BadPanelClearance && MathF.Abs(lane - lateral) <= reach &&
+                MathF.Abs(lane - pickup) < MathF.Abs(nearPickup - pickup))
+            {
+                nearPickup = lane;
+            }
+        }
+
+        return nearPickup;
     }
 
     private static void UseHotbar()
@@ -1093,6 +1150,15 @@ internal static unsafe class ChocoboRaceDriver
             fixed (RaptureHotbarModule.HotbarSlot* pointer = &slot)
             {
                 hotbars->ExecuteSlot(pointer);
+            }
+
+            if (isAbility)
+            {
+                abilityUsed = true;
+            }
+            else if (slot.CommandId == ChocoAether)
+            {
+                abilityUsed = false;
             }
 
             Used.Add($"{(isItem ? coffer ? "item(coffer)" : "item" : "ability")}:{slot.CommandId}");
@@ -1155,6 +1221,7 @@ internal static unsafe class ChocoboRaceDriver
             2 when Cfg.ClearItemSlot => !ChocoboRaceReader.HasStatus(racer, Tireless) && !ChocoboRaceReader.HasStatus(racer, SuperSprint), // Stamina Tablet: no drain for 10 s
             1 => stamina < 85,
             2 => stamina < 60,
+            ChocoAether => abilityUsed, // lets a used ability be used again, so it waits for one to have been used
             3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || CurrentLane < 0 ||
                  !ChocoboRaceTrack.IsRacerAhead(lanes[CurrentLane], Player.Position, 6f),
             5 or 6 or 9 => ChocoboRaceReader.GetPlace(racer) > 1, // Bacchus's Water, Graviball, Choco Meteor

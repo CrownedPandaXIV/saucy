@@ -88,8 +88,9 @@ internal static unsafe class ChocoboRaceLog
             Lines.AppendLine("# lateral: position across the track in lanes from 0; sliding: still drifting sideways after a turn");
             Lines.AppendLine("# jump: want:distance when Saucy decides to jump for a floating coffer (straight-line yalms), sent when the jump goes to the game");
             Lines.AppendLine("# pickup: baseId:distance:height:air of the panel or coffer being gone for (height above the chocobo; air 1 when counted as floating); passed: baseId:closest:lateral:target:height once passed (closest across the ground in yalms, lateral and target in lanes at that moment, height of the pickup above the chocobo then)");
+            Lines.AppendLine("# dodge: panel:dodge:gap:apart of the purple or red panel or hazard being dodged (where across the track it and the dodge lane are, in lanes; how far ahead it is along the track and how far the dodge lane is from it across the track, in yalms)");
             Lines.AppendLine("# before " + DescribeChocobo());
-            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects,speed,width,blocker,used,lateral,sliding,pickup,passed,jump");
+            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects,speed,width,blocker,used,lateral,sliding,pickup,passed,jump,dodge");
         }
 
         var near = string.Join(' ', Svc.Objects
@@ -152,7 +153,7 @@ internal static unsafe class ChocoboRaceLog
         var steer = ChocoboRaceDriver.State;
         var target = steer?.Target is { } aim ? Invariant($"{aim:F2}") : "";
         var stopsAt = steer is { } state ? Invariant($"{state.Rest:F2}") : "";
-        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects},{ChocoboRaceCorners.Speed:F2},{width},{blocker},{used},{(steer is { } now ? Invariant($"{now.Lateral:F2}") : "")},{(steer?.Sliding == true ? 1 : 0)},{ChocoboRaceDriver.Pickup},{passed},{jumps}"));
+        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects},{ChocoboRaceCorners.Speed:F2},{width},{blocker},{used},{(steer is { } now ? Invariant($"{now.Lateral:F2}") : "")},{(steer?.Sliding == true ? 1 : 0)},{ChocoboRaceDriver.Pickup},{passed},{jumps},{ChocoboRaceDriver.Dodge}"));
     }
 
     // At the results: adds every racer's place and time to the log saved at the finish line.
