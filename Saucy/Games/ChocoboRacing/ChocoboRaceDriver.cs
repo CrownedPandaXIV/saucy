@@ -43,7 +43,8 @@ internal static unsafe class ChocoboRaceDriver
     private const float ConserveBudget = 88f;
     private const float BlockRange = 9f; // yalms: a side lane to pass in is one with no racer this far ahead
     private const float PassRange = 5f; // yalms: a racer ahead in this lane is only passed once this close...
-    private const float MinClosingSpeed = 0.3f; // ...and only while this chocobo is gaining on it, in yalms a second
+    private const float MinClosingSpeed = 1f; // ...and only while this chocobo is gaining on it, in yalms a second
+    private const long PassRetryMs = 8000; // a racer the go-around ran out of time on is not gone around again for this long
     private const float WatchRange = 12f; // yalms: a racer ahead is watched from here on, so its speed is known in time
     private const long ClosingWindowMs = 500; // the gap's change is measured over about this long
     private const int CaltropThrownRow = 11; // ChocoboRaceStatus rows (status bits 0x800 and 0x1000) seen in race logs on a racer
@@ -57,6 +58,7 @@ internal static unsafe class ChocoboRaceDriver
     private const long GoAroundCommitMs = 2500;
     private const long DriveStaleMs = 500;
     private const float SteerStart = 0.35f;
+    private const float EdgeLane = 0.05f; // lanes: a target this near the first or last lane is at the track's edge
     private const float PickupTolerance = 0.5f; // yalms: going for a panel or coffer, steering corrects until this close
     private const float SteerStop = 0.12f;
     private const float LaneSnap = 0.3f; // lanes from the target at which the game likely clamps the chocobo onto it
@@ -103,6 +105,7 @@ internal static unsafe class ChocoboRaceDriver
     private static int goAroundLane = -1;
     private static long goAroundUntil;
     private static ulong? passing; // the racer being passed
+    private static (ulong Racer, long Until)? passGivenUp; // the last racer a go-around ran out of time on
     private static ulong? watched; // the nearest racer ahead in this lane, with its gap over the last moment
     private static readonly List<(float Gap, long At)> WatchedGaps = [];
     private static readonly (float Gap, long At, float? Opening)[] RacerGaps = new (float, long, float?)[16]; // by racer index
@@ -231,7 +234,7 @@ internal static unsafe class ChocoboRaceDriver
             if (ChocoboRaceTrack.TryGetLateral(lanes, Player.Position, out var lateral))
             {
                 var laneWidth = Math.Clamp(ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position), MinLaneWidth, MaxLaneWidth);
-                Steer(lateral, GetSteerTarget(lanes, currentLane, lateral), hasRacer ? ServerTurn(racer) : 0, laneWidth, commands);
+                Steer(lateral, GetSteerTarget(lanes, currentLane, lateral), hasRacer ? ServerTurn(racer) : 0, laneWidth, lanes.Count - 1, commands);
             }
             else
             {
@@ -258,6 +261,7 @@ internal static unsafe class ChocoboRaceDriver
         goAroundLane = -1;
         goAroundUntil = 0;
         passing = null;
+        passGivenUp = null;
         watched = null;
         WatchedGaps.Clear();
         Blocker = null;
@@ -398,7 +402,7 @@ internal static unsafe class ChocoboRaceDriver
 
     // Turns build sideways speed while the server applies them, and the chocobo slides on afterwards. The server ends a
     // turn late and stretches taps, so turns are let go when the predicted resting point reaches the target.
-    private static void Steer(float lateral, float? target, int serverTurn, float laneWidth, HashSet<Command> commands)
+    private static void Steer(float lateral, float? target, int serverTurn, float laneWidth, int lastLane, HashSet<Command> commands)
     {
         var dt = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.Instance()->FrameDeltaTime;
         if (!float.IsNaN(lastLateral) && dt > 0f)
@@ -498,7 +502,19 @@ internal static unsafe class ChocoboRaceDriver
             return;
         }
 
-        var off = goal - Rest(0f, 0);
+        // The track's edge stops the chocobo, so going for an edge lane it cannot overshoot. Steering back from a
+        // predicted overshoot past the edge left it most of a lane short of a coffer there.
+        var rest = Rest(0f, 0);
+        if (goal <= EdgeLane)
+        {
+            rest = MathF.Max(rest, 0f);
+        }
+        else if (goal >= lastLane - EdgeLane)
+        {
+            rest = MathF.Min(rest, lastLane);
+        }
+
+        var off = goal - rest;
         var direction = off > 0f ? 1 : -1;
         var counterSteer = direction == -lastTurnEnd.Sign && now - lastTurnEnd.At < CounterSteerWindowMs;
         // Going for a panel or coffer, the chocobo has to pass within about a yalm of it. The thresholds below are in
@@ -614,11 +630,19 @@ internal static unsafe class ChocoboRaceDriver
                 return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
             }
         }
+        else if (goAroundLane >= 0 && goAroundLane < lanes.Count && passing is { } slow &&
+                 ChocoboRaceTrack.GetRacerGap(lanes[goAroundLane], Player.Position, slow) is { Gap: > -PassedBy })
+        {
+            // The time ran out with the racer still beside or ahead: gaining that slowly, going around it again at once
+            // only kept the chocobo in an outside lane through the corners.
+            passGivenUp = (slow, now + PassRetryMs);
+        }
 
         goAroundLane = -1;
         passing = null;
         // Only a racer close ahead that this chocobo is gaining on is passed: one as fast or faster is no hold-up.
-        if (!narrow && watched is { } blocker && Blocker is { Passing: false, Gap: <= PassRange } && closing >= MinClosingSpeed)
+        if (!narrow && watched is { } blocker && Blocker is { Passing: false, Gap: <= PassRange } && closing >= MinClosingSpeed &&
+            !(passGivenUp is { } givenUp && givenUp.Racer == blocker && now < givenUp.Until))
         {
             goAroundLane = Beside(lanes, currentLane);
             goAroundUntil = now + GoAroundCommitMs;
