@@ -217,7 +217,7 @@ public partial class PluginUI
 
         var dodgeCaltrops = RaceCfg.DodgeCaltrops;
         if (Widgets.SwitchRow("Dodge caltrops", ref dodgeCaltrops,
-                "When a racer close by uses a Briar Caltrop, move across the track away from them until the ring is gone. The ring follows that racer for about 3 seconds after a 3 second wind-up and drains the stamina of everyone near them. Dodging purple and red panels and hazards still comes first."))
+                "When a racer within 8 yalms uses a Briar Caltrop, move across the track away from them until the ring is gone. The ring follows that racer for about 3 seconds after a 3 second wind-up and drains the stamina of everyone within about 5 yalms. Racers ahead who are pulling away are ignored, and so are narrow stretches, where the ring covers the whole track. Dodging purple and red panels and hazards still comes first."))
         {
             RaceCfg.DodgeCaltrops = dodgeCaltrops;
             C.Save();
