@@ -214,6 +214,14 @@ public partial class PluginUI
             RaceCfg.CarefulWhenNarrow = carefulWhenNarrow;
             C.Save();
         }
+
+        var dodgeCaltrops = RaceCfg.DodgeCaltrops;
+        if (Widgets.SwitchRow("Dodge caltrops", ref dodgeCaltrops,
+                "When a racer close by uses a Briar Caltrop, move across the track away from them until the ring is gone. The ring follows that racer for about 3 seconds after a 3 second wind-up and drains the stamina of everyone near them. Dodging purple and red panels and hazards still comes first."))
+        {
+            RaceCfg.DodgeCaltrops = dodgeCaltrops;
+            C.Save();
+        }
     }
 
     private static void DrawChocoboRacePacing()

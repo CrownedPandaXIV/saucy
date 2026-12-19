@@ -54,4 +54,6 @@ public class ChocoboRacingSettings
     public bool SaveEsuna { get; set; } = true;
     // On narrow stretches (under 6 yalms wide), do not pass racers and keep a lane away from the walls.
     public bool CarefulWhenNarrow { get; set; } = true;
+    // Move across the track, away from a racer who has just used a Briar Caltrop, until its ring is gone.
+    public bool DodgeCaltrops { get; set; } = true;
 }

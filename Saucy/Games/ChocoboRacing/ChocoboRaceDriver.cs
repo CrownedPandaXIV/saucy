@@ -46,6 +46,10 @@ internal static unsafe class ChocoboRaceDriver
     private const float MinClosingSpeed = 0.3f; // ...and only while this chocobo is gaining on it, in yalms a second
     private const float WatchRange = 12f; // yalms: a racer ahead is watched from here on, so its speed is known in time
     private const long ClosingWindowMs = 500; // the gap's change is measured over about this long
+    private const int CaltropThrownRow = 11; // ChocoboRaceStatus rows (status bits 0x800 and 0x1000) seen in race logs on a racer
+    private const int CaltropRingRow = 12;   // who used a Briar Caltrop: 3 seconds of wind-up, then 3 seconds of the draining ring
+    private const float CaltropWatchRange = 12f; // yalms between the chocobos: a caltrop this close is dodged
+    private const float CaltropClearance = 7f;   // yalms across the track to keep from that racer; the ring reached at least 5
     private const float PassedBy = 1.5f; // yalms past the racer at which the pass is over
     private const float CrowdRange = 10f;
     private const long GoAroundCommitMs = 2500;
@@ -535,9 +539,25 @@ internal static unsafe class ChocoboRaceDriver
         var now = Environment.TickCount64;
         var closing = WatchRacerAhead(lanes, currentLane, now);
         var target = ChooseTarget(lanes, lateral, out var committed);
+        if (committed && commitment?.Bad == true)
+        {
+            steerReason = "Dodging a purple or red panel or a hazard";
+            return target;
+        }
+
+        // A caltrop ring drains more stamina in 3 seconds than a panel or coffer is worth, so it comes before pickups
+        // and passing. The ring follows the racer who used it, so the way out is across the track, away from them.
+        if (Cfg.DodgeCaltrops && GetCaltropEscape(lanes, lateral) is { } escape)
+        {
+            goAroundLane = -1;
+            passing = null;
+            steerReason = $"Moving away from a caltrop (racer {escape.Racer})";
+            return escape.Lateral;
+        }
+
         if (committed)
         {
-            steerReason = commitment?.Bad == true ? "Dodging a purple or red panel or a hazard" : "Going for a panel or box";
+            steerReason = "Going for a panel or box";
             return target;
         }
 
@@ -574,6 +594,55 @@ internal static unsafe class ChocoboRaceDriver
         steerReason = Cfg.FreeLane && Cfg.PlannedCorners ? ChocoboRaceCorners.Reason
             : target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
         return target;
+    }
+
+    // The nearest racer close by with a caltrop winding up or its ring out, and where across the track to go to keep
+    // clear of them: on this chocobo's side of them, or on the roomier side when level with them.
+    private static (int Racer, float Lateral)? GetCaltropEscape(List<List<Vector3>> lanes, float lateral)
+    {
+        if (!ChocoboRaceReader.TryGetDirector(out var director))
+        {
+            return null;
+        }
+
+        var nearest = CaltropWatchRange;
+        var caster = -1;
+        var casterLateral = 0f;
+        for (var i = 0; i < director->RacerCount; i++)
+        {
+            if (i == director->LocalRacerIndex)
+            {
+                continue;
+            }
+
+            var other = director->Racers[i];
+            if (!other.HasStatus(CaltropThrownRow) && !other.HasStatus(CaltropRingRow))
+            {
+                continue;
+            }
+
+            var distance = Vector3.Distance(other.Position, Player.Position);
+            if (distance < nearest && ChocoboRaceTrack.TryGetLateral(lanes, other.Position, out var across))
+            {
+                nearest = distance;
+                caster = i;
+                casterLateral = across;
+            }
+        }
+
+        var laneWidth = ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position);
+        if (caster < 0 || laneWidth <= 0f)
+        {
+            return null;
+        }
+
+        var last = lanes.Count - 1f;
+        var side = Math.Abs(lateral - casterLateral) * laneWidth < 1f
+            ? casterLateral < last / 2f ? 1f : -1f
+            : Math.Sign(lateral - casterLateral);
+        var aim = Math.Clamp(casterLateral + side * CaltropClearance / laneWidth, 0f, last);
+        // Already further out than that: stay there rather than drift back towards them.
+        return (caster, side > 0f ? Math.Max(aim, lateral) : Math.Min(aim, lateral));
     }
 
     // Keeps track of the nearest racer ahead in this lane and returns how fast this chocobo is closing on it, in yalms

@@ -79,7 +79,7 @@ internal static unsafe class ChocoboRaceLog
             var cfg = C.ChocoboRacing;
             Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette} rankGoal {cfg.RankGoal}"));
             Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
-            Lines.AppendLine(Invariant($"# tweaks alwaysAccelerate={cfg.AlwaysAccelerate} plannedCorners={cfg.PlannedCorners} clearItemSlot={cfg.ClearItemSlot} saveEsuna={cfg.SaveEsuna} carefulWhenNarrow={cfg.CarefulWhenNarrow} useAbilities={cfg.UseAbilities}"));
+            Lines.AppendLine(Invariant($"# tweaks alwaysAccelerate={cfg.AlwaysAccelerate} plannedCorners={cfg.PlannedCorners} clearItemSlot={cfg.ClearItemSlot} saveEsuna={cfg.SaveEsuna} carefulWhenNarrow={cfg.CarefulWhenNarrow} dodgeCaltrops={cfg.DodgeCaltrops} useAbilities={cfg.UseAbilities}"));
             Lines.AppendLine("# racers: index:distance:statuses:stamina:gap:lane (gap along the track, negative when behind; lane from 0)");
             Lines.AppendLine("# blocker: index:gap:closing, the nearest racer ahead in this lane and how fast this chocobo gains on it (yalms/s); P once it is being passed");
             Lines.AppendLine("# used: items and abilities Saucy used since the last row; item(coffer) is an item used to free the slot for a chest");
