@@ -86,6 +86,7 @@ internal static unsafe class ChocoboRaceDriver
     private const float BlockedSpeed = 0.3f;
     private const int BadPanelClearance = 4;
     private const float TrackPerLaneChange = 3f;
+    private const float PickupReachedGap = 5f; // yalms: a turn starts about 0.3 s after the key, and the chocobo covers ~4 by then
     private const uint Heavy = 630;
     private const uint Tireless = 631;
     private const uint Frenzied = 632;
@@ -925,7 +926,7 @@ internal static unsafe class ChocoboRaceDriver
                 }
 
                 Jump(next.InAir, next.Distance);
-                return next.Lateral;
+                return next.Gap < PickupReachedGap ? AimPastPickup(ahead, lateral, last, lanes) : next.Lateral;
             }
 
             commitment = null;
@@ -942,7 +943,7 @@ internal static unsafe class ChocoboRaceDriver
                 commitment = (next.Id, false, -1);
                 committed = true;
                 Jump(next.InAir, next.Distance);
-                return next.Lateral;
+                return next.Gap < PickupReachedGap ? AimPastPickup(ahead, lateral, last, lanes) : next.Lateral;
             }
         }
 
@@ -1009,6 +1010,29 @@ internal static unsafe class ChocoboRaceDriver
             jumpWanted = true;
             AddJump(FormattableString.Invariant($"want:{distance:F1}"));
         }
+    }
+
+    // The panel or coffer being gone for is too close for a turn to change where the chocobo meets it: a correction
+    // started 2 yalms from a blue panel only took effect past it, and its leftover turn the wrong way cost the gold
+    // coffer 22 yalms after it. So the chocobo holds its course over it and lines up for whatever comes next: away from
+    // a purple or red panel in its way, onto a panel or coffer it can reach, or, with neither, no new turn at all.
+    private static float? AimPastPickup(List<(float Gap, float Distance, bool InAir, ulong Id, bool Bad, bool Moves, float Lateral)> ahead,
+        float lateral, int last, List<List<Vector3>> lanes)
+    {
+        if (ahead.Count < 2)
+        {
+            return null;
+        }
+
+        var after = ahead[1];
+        if (after.Bad)
+        {
+            return MathF.Abs(after.Lateral - lateral) < BadPanelClearance
+                ? ChocoboRaceTrack.GetLaneLateral(lanes, DodgeLane((int)MathF.Round(after.Lateral), (int)MathF.Round(lateral), last), Player.Position)
+                : null;
+        }
+
+        return after.Gap >= MathF.Abs(after.Lateral - lateral) * TrackPerLaneChange ? after.Lateral : null;
     }
 
     private static int DodgeLane(int panelLane, int currentLane, int last)
