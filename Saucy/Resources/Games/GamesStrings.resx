@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Activates the VBM AI preset so Boss Mod's Slice is Right module can path you out of hazards.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>Also play a sound</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>Always double down while the minigame timer is above this. Cash out when there is not enough time left for another round.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>Automatic movement (Boss Mod VBM AI)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>Automatic movement (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>Between GATEs</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>Cactuar</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>Cashes out at the next double-down and disables automation after the reward.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>Cash out after rounds</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>Cieldalaes: Cave Route</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>Cieldalaes: River Route</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>Cieldalaes: Sea Route</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>Cliffhanger</value>
+  </data>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>Use /saucy jumbo go, or talk to the Cactpot cashier yourself. Saucy collects your prizes, then paths you to the Jumbo broker and handles ticket purchase dialogue and confirms.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>Cooldown between races (seconds)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>Count wins only</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>Cycles through enabled GATEs: Air Force One, Slice is Right, and Any Way the Wind Blows. Requires MappingTheRealm. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>daily 3×3 scratcher</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>Delay before next queue (seconds)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>dodge the falling slices</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>Doubles down until this many rounds have been won in one game, then takes the reward.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>Draws slice and AoE markers during the GATE.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>Duty Finder ready also cashes out but leaves automation enabled.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>Enable auto-queue</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>Ends in {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>Entry closes in {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>Event Square</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>Event Square Route</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>Finishing the current round</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>How big a step Saucy searches with. Lower it if rounds end without a hit.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>In queue</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>Latency compensation</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>Jumps for flying chests and steers a little earlier. Raise it if you have high ping.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>Leap of Faith</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>Leave a ticket blank to randomize that purchase.</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>Manual input detected, control paused ({0:F1}s)</value>
+  </data>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm and vnavmesh are required. Boss Mod is optional, for dodging in Slice is Right. AutoRetainer is optional, for summoning bell visits.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Maximum typing time per character (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Minimum typing time per character (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>Min seconds for another round</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>Morbol</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>move down</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>move left</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>move right</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>move up</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>No Finer Miner machine nearby. Move closer to the machine.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>No Out on a Limb machine nearby. Move closer to the machine.</value>
+  </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>No preferred lane</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>Notify in chat when entry opens</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>Number selection</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>Offensive items</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>Open window when a match starts</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>Optional. Dodges the hazards in Slice is Right.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>Optional plugin for automatic dodging during the GATE. Overlays still work without it.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>Optional plugin for automatic movement to the safe spot. Overlays still work without it.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>Optional, only needed for travel. With them, /saucy jumbo go takes you to the Cactpot cashier from anywhere, and Saucy can walk you on to the Jumbo Cactpot broker.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>Optional plugins for walking to the entry NPC, also used by /saucy brawler go.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>Pathfinds you onto the safe spot while you are off it.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Pathfinds you onto the statistical safe spot during the GATE.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>Playing GATE</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>Plays Mini Cactpot automatically when you open the daily scratcher at the Gold Saucer.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>predicted Gold Saucer GATE schedule</value>
+  </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>Preferred lanes</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Provides the Slice is Right boss module (hazard zones) and the VBM AI preset Saucy activates during the GATE. Keep the Gold Saucer Slice is Right module enabled in Boss Mod settings.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>punch the cactuar</value>
+  </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>Queuing</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>Race settings</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>Races left this session: {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>Races to run</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Racing</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>Random</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>Rare items</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>Required. Finds the walking paths MappingTheRealm uses, and walks to the safe spot in Any Way the Wind Blows.</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>Returning to between-GATE activity</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>ride shooting minigame</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>Round Square</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>Round Square Route</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>Runs automatically when enabled at the Finer Miner machine.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>Runs automatically when enabled at the Out on a Limb machine.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.</value>
+  </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy tries to stay in or between these lanes. Lane 1 is the far left.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy uses the enabled items when they help, for example attack items only when you're not in first place.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>Select at least one GATE above.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>Self buffs</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Shows the statistical safe spot during the GATE.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>How far apart the first swings are. The default works for most players.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>Specific numbers</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>Starts in {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>statistical safe spot</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>Stop at next double-down</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>Stop at the MGC cap of {0}</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>swing the hatchet</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>Sylphstep</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>The Falling City of Nym</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>The Fall of Belah'dia</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>This game is harder than Out on a Limb, so failing is more likely. It runs until you cash out or fail, and on Titan it is likely to fail more often than it wins.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>This game version is not supported by the current action signature.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>Ticket 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>Ticket 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>Ticket 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>Titan</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>Travelling to GATE</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>travel to and play supported GATEs</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Tuning</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>Typing "{0}" takes {1:0.0} to {2:0.0} seconds.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>Use "Fixed match count" below to stop after a set number of games.</value>
+  </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>Waiting for the race to start</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>Takes you to the Cactpot cashier from anywhere, then to the Jumbo Cactpot broker.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Walks you to the Keybound Brawler entry NPC.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>weekly 4-digit raffle</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>Wins left this session: {0}</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>Wonder Square East</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>Wonder Square Route</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>word action minigame</value>
+  </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>Visiting a summoning bell</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>Visit a summoning bell between GATEs when retainers are ready</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>Only when the next GATE is at least 10 minutes away. Saucy finishes the current round, visits the nearest city summoning bell, then brings you back to the Gold Saucer.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>Pacing</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>Final sprint from</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy spends stamina so it lasts the whole race, then sprints flat out once the race is this far along.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>Abilities</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>Use abilities</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy uses the enabled abilities on your race hotbar when they help. Passive abilities work on their own and aren't listed.</value>
+  </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>Table or match</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>Matches to play</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>Only matches you finish in first place count toward the number of matches.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Matches left this session: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>Playing</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>Go to the Gold Saucer</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>Go to the Mahjong tables</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>Moving to the table</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>Sitting down</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>Accepting the challenge</value>
+  </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>Breeding</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Next step</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>Your race chocobo</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>Registration forms in your bags</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>No race chocobo forms in your bags.</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>Reading your chocobo...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>Your chocobo can't be read during a duty.</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>Rank {0}, EXP {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>Pedigree level {0}, rating {1}, class {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>Training sessions left: {0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>Breeding capacity: {0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>Buy {0} from the feathertrader to start.</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Register {0} with the race chocobo trainer in Chocobo Square.</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>Your fledgling is ready in {0}h {1}m ({2} at {3}). Collect it from Katering at Bentbranch Meadows then.</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>Collect your fledgling from Katering at Bentbranch Meadows.</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>Buy {0} from the tack &amp; feed trader in Chocobo Square to breed with {1}.</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>Take {0} and {1} to Katering at Bentbranch Meadows to breed a pedigree level {2} chocobo.</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>Have the race chocobo trainer teach it {0}, so it earns more EXP in races.</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>Race until rank {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>Use your {0} training sessions with Grade 3 feed at the race chocobo trainer.</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Retire your chocobo at the race chocobo trainer in Chocobo Square. This cannot be undone.</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>When asked for parting words, praise its learned ability. A foal may then inherit it.</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>Your pedigree level 9 chocobo is fully raised.</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>Checking your chocobo's rank</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>Have the race chocobo trainer remove {0} with {1}. Races teach abilities, and this one takes the slot.</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>Do this for me ({0} MGP)</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>Travelling to Chocobo Square</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>Buying at the tack &amp; feed trader</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>At the race chocobo trainer</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>Take me to the trainer</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>Your turn: answer the trainer</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>Do this for me</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>Do this for me ({0} gil)</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>Travelling to Katering</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>Talking to Katering</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>Travelling to the feathertrader</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>Buying at the feathertrader</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>Answer the retiring questions for me</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>For the single-step button: at rank 40, Saucy retires your chocobo and praises Dressage if it learned it. This cannot be undone. When off, Saucy opens the retiring talk and you answer yourself. Automatic breeding always answers.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>Breed to pedigree 9 automatically</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy does every step by itself: it buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. Retiring cannot be undone. It pauses during duties and stays off after you log back in.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>Expected costs: {0} MGP and {1} gil, plus teleports and up to {2} MGP for Dressage III manuals.</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>Paused while you are in a duty</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>Train with Grade 3 feed at pedigree 9:</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Training sessions go to the ticked stats, lowest first, until they are full. There are only enough sessions to fill about three stats. Nothing ticked means no training.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>Feed training: up to {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>Recommended (all stats evenly)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>Uses the track from the Chocobo Racing page. Queues only if the next GATE is at least 5 minutes away, so you are back in time. Without a race chocobo, Saucy plays the next game.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>Uses the match from the Doman Mahjong page. Starts only if the next GATE is at least 10 minutes away and never leaves a match early, so a long match or queue can make you miss a GATE.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>Breeding needs the quest "{0}" from the chocobokeep in Chocobo Square. You can get it once one of your race chocobos has reached rank 40.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Let Questionable do the quest</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable is doing the quest for covering</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>Join Triple Triad Open Tournaments</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>Every two hours, when sign-up opens, Saucy finishes its current round, signs up, drafts, plays all three rounds and comes back. If a GATE is open and there is time, it plays the GATE first. You cannot sign up while in a party.</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>At the Open Tournament</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>Games between GATEs</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy plays the first game in the list that has not reached its goal and fits in before the next GATE or tournament. It only switches between rounds. Counts start over each time you start the GATE runner.</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>No games: Saucy waits between GATEs.</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>Add a game</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>Goal (0 = no limit)</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>Stop at racing rank (0 = off)</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>Until I own all of their cards</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>Choose an opponent</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Walks to the broker, buys your daily tickets with your own MGP and plays them.</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>done</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>trying again later</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>Going back to the Gold Saucer</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>Open Tournament</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>Next sign-up: {0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>Sign-up is open now</value>
+  </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Once a week, after the drawing: collects your prizes at the cashier, then buys your weekly tickets at the broker with your own MGP. Uses the numbers from the Jumbo Cactpot page.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>Goes to the Open Tournament, picks the cards and plays for you, over and over while sign-up is open. Sign-up opens every two hours, for 30 minutes. If you also want GATEs and other games in between, use the GATE runner: it plays one tournament per sign-up.</value>
+  </data>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>Play tournaments</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>Buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. This costs MGP and gil, and retiring cannot be undone. While a fledgling is not ready yet, Saucy plays the next game. It only starts if the next GATE is at least 5 minutes away.</value>
+  </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>Battlehall cup</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>Goes to the Battlehall, signs up for the current cup and plays until your matches are used up, then leaves. You need to be on your home world. Other players are needed for this, so finding an opponent can take a while.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>Play the cup</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>Going to the Battlehall</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>Signing up</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>Waiting for an opponent</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>Playing a match</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>Leaving the Battlehall</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0} played, {1} won, {2} points this time, {3} matches left</value>
+  </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>Card tour</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>Travels to every NPC that still has a card you are missing, builds a deck and plays until those cards have dropped. Starts with the weakest decks. NPCs you keep losing to, or that drop nothing new, get another try in the next round.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>Start the tour</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>Matches per NPC without a new card</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>Choosing the next NPC</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>On the way to {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>Playing against {0}</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>New cards: {0}, matches: {1}, NPCs left this round: {2}</value>
+  </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>Playing an NPC while waiting for an opponent</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>Play the hall's NPCs while waiting</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>Experimental. Plays NPCs that still have cards you are missing first. When an opponent is found, Saucy registers at once and finishes the NPC match first. If the cup match does not wait for that, it counts as a withdrawal; three withdrawals a day lead to a Duty Finder penalty.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>Collect the prize</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}: no machine nearby. Move closer to it.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>Plays by itself while you stand at the machine.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>swing the hammer</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>hit the moving target</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>grab the small item</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>Stop after the current task</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>Saucy finishes the current GATE, tournament, bell visit or game round, then stops.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>Covering permissions to compare per pedigree</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>Saucy buys this many per pedigree and breeds with the one whose genetic stars help most. Each costs MGP (640 at grade 1 up to 2,950 at grade 9) and needs a free bag slot.</value>
+  </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>Play GATEs while the fledgling grows</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>When off, Saucy waits at the race chocobo trainer until the fledgling is ready.</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>Discard leftover covering permissions</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>Happens after each cover. Your next chocobo is a higher grade and cannot use them, and they cannot be sold or traded. Grade 9 permissions are kept.</value>
+  </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>Name for new chocobos</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>The game only allows words from its own list. Every chocobo Saucy registers gets this name.</value>
+  </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>Selling spare Triple Triad cards</value>
+  </data>
+</root>

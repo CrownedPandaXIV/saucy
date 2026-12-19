@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+    <PropertyGroup>
+        <Authors>Puni.sh</Authors>
+        <Version>2.2.4.0</Version>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <LangVersion>preview</LangVersion>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    </PropertyGroup>
+
+    <!-- Apply .editorconfig code-style (IDE*) and analyzers on Debug builds and when CI=true. -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(CI)' == 'true'">
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisLevel>latest</AnalysisLevel>
+        <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(OS)' != 'Windows_NT' OR '$(CI)' == 'true'">
+        <DalamudLibPath>$(DALAMUD_HOME)/</DalamudLibPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="ECommons" Version="3.2.1.28" />
+        <PackageReference Include="NAudio" Version="2.3.0"/>
+        <ProjectReference Include="..\PunishLib\PunishLib\PunishLib.csproj"/>
+        <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Genesis\*.cs" LinkBase="Genesis" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="Saucy.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="Icon.png" Link="images\icon.png">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="Sounds\Game Over.mp3">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="Sounds\Moogle.mp3">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="Sounds\Time Up.mp3">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="Games\ChocoboRacing\Routes\*.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Update="Resources\Chat\ChatStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>ChatStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Chat\ChatStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>ChatStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Core\CoreStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>CoreStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Core\CoreStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>CoreStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Dependencies\DependenciesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>DependenciesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Dependencies\DependenciesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>DependenciesStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Games\GamesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>GamesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Games\GamesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>GamesStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Optimizer\OptimizerStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>OptimizerStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Optimizer\OptimizerStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>OptimizerStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Stats\StatsStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>StatsStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Stats\StatsStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>StatsStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Triad\TriadStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>TriadStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Triad\TriadStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>TriadStrings.resx</DependentUpon>
+        </Compile>
+    </ItemGroup>
+
+</Project>
+

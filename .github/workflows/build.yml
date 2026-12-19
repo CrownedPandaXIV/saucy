@@ -1,0 +1,83 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      CI: true
+      DALAMUD_HOME: ${{ github.workspace }}\dalamud
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Download Dalamud
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile dalamud.zip
+          Expand-Archive dalamud.zip -DestinationPath $env:DALAMUD_HOME -Force
+
+      - name: Work out the version
+        id: version
+        shell: pwsh
+        run: |
+          # Upstream's version with this workflow's run number as the last part, so every build is newer than the
+          # last one and an upstream version bump is newer still.
+          $upstream = ([xml](Get-Content Saucy/Saucy.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $parts = $upstream.Split('.')
+          $version = "$($parts[0]).$($parts[1]).$($parts[2]).$env:GITHUB_RUN_NUMBER"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Building $version"
+
+      - name: Build
+        run: dotnet build Saucy/Saucy.csproj -c Release -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Collect the package
+        id: package
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Path Saucy/bin -Recurse -Filter latest.zip | Select-Object -First 1
+          if (-not $zip) { throw "DalamudPackager made no latest.zip" }
+          $manifest = Get-Content (Join-Path $zip.DirectoryName 'Saucy.json') -Raw | ConvertFrom-Json
+          $base = "https://github.com/${{ github.repository }}/releases/latest/download"
+          $manifest | Add-Member -Force -NotePropertyName Name -NotePropertyValue 'Saucy (racing fork)'
+          $manifest | Add-Member -Force -NotePropertyName RepoUrl -NotePropertyValue "https://github.com/${{ github.repository }}"
+          $manifest | Add-Member -Force -NotePropertyName DownloadLinkInstall -NotePropertyValue "$base/latest.zip"
+          $manifest | Add-Member -Force -NotePropertyName DownloadLinkUpdate -NotePropertyValue "$base/latest.zip"
+          $manifest | Add-Member -Force -NotePropertyName DownloadLinkTesting -NotePropertyValue "$base/latest.zip"
+          $manifest | Add-Member -Force -NotePropertyName LastUpdate -NotePropertyValue ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item $zip.FullName out/latest.zip
+          ConvertTo-Json @($manifest) -Depth 5 | Set-Content out/repo.json
+          Get-Content out/repo.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Saucy-${{ steps.version.outputs.version }}
+          path: out/
+
+      - name: Publish a release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v${{ steps.version.outputs.version }}"
+          gh release create $tag out/latest.zip out/repo.json --target main --title "Saucy $tag" --notes "Built from $(git rev-parse --short HEAD)." --latest

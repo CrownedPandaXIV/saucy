@@ -1,0 +1,106 @@
+using Dalamud.Bindings.ImGui;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
+using Dalamud.Interface;
+using Dalamud.Interface.Components;
+using Saucy.IPC;
+using Saucy.Resources.Triad;
+namespace Saucy.TripleTriad;
+
+internal static class TriadNpcMapUi
+{
+    public static void DrawMapLocationRow(MapLinkPayload location, string showOnMapTooltip, TriadNpc? npc = null)
+    {
+        var label = $"{location.PlaceName} {location.CoordinateString}";
+        var tooltip = BuildTooltip(location, showOnMapTooltip, npc);
+        var leftClick = false;
+        var rightClick = false;
+
+        ImGui.AlignTextToFramePadding();
+        var rowY = ImGui.GetCursorPosY();
+        ImGui.SetCursorPosY(rowY - ImGui.GetStyle().FramePadding.Y);
+
+        ImGuiComponents.IconButton(FontAwesomeIcon.Map);
+        CollectMapNavigationClick(ref leftClick, ref rightClick);
+
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(tooltip);
+        }
+
+        ImGui.SetCursorPosY(rowY);
+        ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
+
+        using var link = ImGuiLayout.PlainTextLink();
+        ImGui.Selectable(label);
+        CollectMapNavigationClick(ref leftClick, ref rightClick);
+
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(tooltip);
+        }
+
+        if (TriadBattleHall.ShouldBlockMapNavigation(npc, location))
+        {
+            if (leftClick || rightClick)
+            {
+                TriadBattleHall.PrintNavigationBlocked();
+            }
+
+            return;
+        }
+
+        if (rightClick)
+        {
+            TriadMapNavigation.HandleMapClick(location, npc, TriadNavigationGoal.FarmMgp);
+        }
+        else if (leftClick)
+        {
+            TriadMapNavigation.HandleMapClick(location, npc, TriadNavigationGoal.FarmCards);
+        }
+    }
+
+    private static void CollectMapNavigationClick(ref bool leftClick, ref bool rightClick)
+    {
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
+        {
+            leftClick = true;
+        }
+
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+        {
+            rightClick = true;
+        }
+    }
+
+    private static string BuildTooltip(MapLinkPayload location, string showOnMapTooltip, TriadNpc? npc = null)
+    {
+        if (TriadBattleHall.ShouldBlockMapNavigation(npc, location))
+        {
+            return $"{showOnMapTooltip}\n{TriadStrings.TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere}";
+        }
+
+        var unlockLine = TriadNpcUnlockHelper.TryGetTooltipLine(npc);
+        if (unlockLine != null)
+        {
+            return $"{showOnMapTooltip}\n{unlockLine}";
+        }
+
+        if (!MappingTheRealm.IsInstalled)
+        {
+            return $"{showOnMapTooltip}\n{TriadStrings.InstallOrUpdateMappingTheRealmToTravelToThisNPC}";
+        }
+
+        if (npc == null)
+        {
+            return showOnMapTooltip;
+        }
+
+        var lines = $"{showOnMapTooltip}\n{TriadStrings.LeftClickPathThereAndFarmMissingCards}";
+        lines += "\n" + TriadStrings.RightClickPathThereAndFarmMGP;
+        lines += "\n" + TriadStrings.EnablesTripleTriadAutomationOnArrival;
+        lines += "\n" + TriadStrings.LeftClickUsesMGPFarmIfYouAlreadyHaveEveryCardFromThisNPC;
+        lines += "\n" + TriadStrings.LeftClickWithMissingCardsBuildsAnOptimizedDeckEvenIfThatOpti;
+        return lines;
+    }
+}

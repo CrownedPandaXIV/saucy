@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve">
+    <value>[Saucy] {0}に到着しました。トリプルトライアドを開始します...</value>
+  </data>
+  <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainerが完了しました。自動化を再開します。</value>
+  </data>
+  <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainerの一時停止がタイムアウトしました。自動化を再開します。</value>
+  </data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] チョコボレースを{0}回終えました。オフにします。</value>
+  </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] チョコボレースは、報酬ありのレースを走るようになりました。これまでのコースでは経験値もMGPも獲得できませんでした。チョコボレースのページで元に戻せます。</value>
+  </data>
+  <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
+    <value>[Saucy] このGATEに参加できませんでした。次の開催を待ちます。</value>
+  </data>
+  <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve">
+    <value>[Saucy] 選択リストにデッキ{0}が見つかりませんでした。</value>
+  </data>
+  <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve">
+    <value>[Saucy] このNPCとのトリプルトライアドを開始できませんでした。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadNPC" xml:space="preserve">
+    <value>[Saucy] トリプルトライアドのNPCに到達できませんでした。</value>
+  </data>
+  <data name="CouldNotTravelToXX" xml:space="preserve">
+    <value>[Saucy] {0}へ移動できませんでした: {1}</value>
+  </data>
+  <data name="CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO" xml:space="preserve">
+    <value>[Saucy] ゲーム推奨デッキを使用できませんでした。手動でデッキを選ぶか、別のオプションを試してください。</value>
+  </data>
+  <data name="CouldNotVerifyTripleTriadUnlockForX" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアド解放状況を確認できませんでした。</value>
+  </data>
+  <data name="DisabledXAndXToEnableX" xml:space="preserve">
+    <value>{2}を有効にするため、{0}と{1}を無効にしました。</value>
+  </data>
+  <data name="DisabledXToEnableX" xml:space="preserve">
+    <value>{1}を有効にするため、{0}を無効にしました。</value>
+  </data>
+  <data name="EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt" xml:space="preserve">
+    <value>[Saucy] 開始前に、「出撃！ エアフォースパイロット」または有効なGATEの自動移動を有効にしてください。</value>
+  </data>
+  <data name="FarmingAllNPCCardsOnce" xml:space="preserve">
+    <value>[Saucy] NPCカードをすべて1回ずつ集めます。</value>
+  </data>
+  <data name="FixedMatchCountEnabledXMatches" xml:space="preserve">
+    <value>[Saucy] 対戦数固定を有効化: {0}戦。</value>
+  </data>
+  <data name="GATERunnerStarted" xml:space="preserve">
+    <value>[Saucy] GATEランナーを開始しました。</value>
+  </data>
+  <data name="GATERunnerStopped" xml:space="preserve">
+    <value>[Saucy] GATEランナーを停止しました。</value>
+  </data>
+  <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
+    <value>[Saucy] GATEランナーを停止しました。現在のラウンドを完了してから停止します。</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
+    <value>[Saucy] SaucyからNPCへ移動するには、MappingTheRealmをインストールまたは更新してください。</value>
+  </data>
+  <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] キーバウンド・ブロウラーを{0}戦プレイしました。自動申請を無効にしました。</value>
+  </data>
+  <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve">
+    <value>[Saucy] MappingTheRealmは処理中です。少し待ってから再試行してください。</value>
+  </data>
+  <data name="MGCCapReachedKeyboundBrawlerAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] MGCの上限に達しました。キーバウンド・ブロウラーの自動申請を無効にしました。</value>
+  </data>
+  <data name="MovingToX" xml:space="preserve">
+    <value>[Saucy] {0}へ移動中...</value>
+  </data>
+  <data name="NavigationTimedOut" xml:space="preserve">
+    <value>[Saucy] 移動がタイムアウトしました。</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>クエスト #{0}</value>
+  </data>
+  <data name="SelectingFirstDeck" xml:space="preserve">
+    <value>[Saucy] 最初のデッキを選択中...</value>
+  </data>
+  <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
+    <value>[Saucy] 移動とすべての自動化を停止しました。</value>
+  </data>
+  <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve">
+    <value>[Saucy] 移動、遠隔移動、トライアド自動化を停止しました。</value>
+  </data>
+  <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve">
+    <value>[Saucy] 最初のカード獲得後に停止します。</value>
+  </data>
+  <data name="StopTheOtherGameAutomationBeforeStartingTheGATERunner" xml:space="preserve">
+    <value>[Saucy] GATEランナーを開始する前に、他のゲーム自動化を停止してください。</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV" xml:space="preserve">
+    <value>[Saucy] カードバトルルームはコンテンツファインダーのインスタンスです。
+ Saucyはそこへの経路を設定できません。コンテンツファインダーから入場してください。</value>
+  </data>
+  <data name="ThisNPC" xml:space="preserve">
+    <value>このNPC</value>
+  </data>
+  <data name="TravelToXWasCancelled" xml:space="preserve">
+    <value>[Saucy] {0}への移動をキャンセルしました。</value>
+  </data>
+  <data name="TripleTriadAutomationEnabled" xml:space="preserve">
+    <value>[Saucy] トリプルトライアド自動化を有効にしました。</value>
+  </data>
+  <data name="TripleTriadIsNotAvailableWithXUnlockedYetAborting" xml:space="preserve">
+    <value>[Saucy] {0}ではトリプルトライアドをプレイできません（まだ解放されていませんか？）。中止します。</value>
+  </data>
+  <data name="UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay" xml:space="preserve">
+    <value>[Saucy] 不明なコマンドです。使用可能: /saucy, /saucy stop, /saucy d, /saucy tt go | stop | play &lt;n&gt; | cards any | cards all</value>
+  </data>
+  <data name="UsageSaucyTtPlayNumberOfMatches" xml:space="preserve">
+    <value>[Saucy] 使用方法: /saucy tt play &lt;対戦数&gt;</value>
+  </data>
+  <data name="UsingGameRecommendedDeck" xml:space="preserve">
+    <value>[Saucy] ゲーム推奨デッキを使用中...</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>"{0}"</value>
+  </data>
+  <data name="XEntryIsOpenForXMinutesX" xml:space="preserve">
+    <value>[Saucy] {0}の受付は残り{1}分です。{2}。</value>
+  </data>
+  <data name="XGATEIsStartingTravellingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] {0}GATEがまもなく始まります。現在のラウンド終了後に移動します。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYet" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteOneOfX" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。次のいずれかを完了してください: {1}。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteXFirst" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。先に{1}を完了してください。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromXFarmingMGPInstead" xml:space="preserve">
+    <value>[Saucy] {0}のカードはすべて所持しています。代わりにMGPを稼ぎます。</value>
+  </data>
+  <data name="SkippingTheXGATEX" xml:space="preserve">
+    <value>[Saucy] {0}GATEをスキップします: {1}</value>
+  </data>
+  <data name="GateSkipBossModNotLoaded" xml:space="preserve">
+    <value>Boss Modが読み込まれていません。他のプラグインがアンロードした可能性があります。</value>
+  </data>
+  <data name="GateSkipAutoMovementOff" xml:space="preserve">
+    <value>このページで自動移動がオフになっています。</value>
+  </data>
+  <data name="CouldNotReachASummoningBellHeadingBack" xml:space="preserve">
+    <value>[Saucy] 呼び鈴にたどり着けませんでした。ゴールドソーサーへ戻ります。</value>
+  </data>
+  <data name="RetainersReadyGoingToBellAfterThisRound" xml:space="preserve">
+    <value>[Saucy] リテイナーの準備ができました。このラウンドの後、最寄りの呼び鈴へ向かいます。</value>
+  </data>
+  <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] 移動にはMappingTheRealmが必要です。</value>
+  </data>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] 当選くじ交換窓口へ移動します。</value>
+  </data>
+  <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>[Saucy] キーバウンド・ブロウラーの受付NPCへ移動します。</value>
+  </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] ドマ式麻雀を{0}回終えました。オフにします。</value>
+  </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] ドマ式麻雀でエラーが発生したため、オフにしました。対局中の場合は、自分で最後まで打ってください。</value>
+  </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] チョコボがランク{0}になりました。チョコボレースをオフにしました。次：{1}</value>
+  </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] 想定外のことが起きたため停止しました。これ以上購入しません。</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] 調教師の質問には自分で答えてください。引退は取り消せません。</value>
+  </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] 自動育成が完了しました。血統レベル9のチョコボがランク50になりました。</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] 自動育成を停止しました。</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] 自動育成は次の手順で停止しました：{0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] 自動育成を停止しました。所持品に引退チョコボや新羽チョコボの登録証がありません。自動で最初からやり直すことはありません。</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメントの受付が始まりました。現在のラウンドが終わったら向かいます。</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] 今回のオフィシャルトーナメントには参加できませんでした。次回もう一度試します。</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメント終了：{0}位、勝ち点{1}。</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] G.A.T.E.の自動巡回にはMappingTheRealmが必要です。</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0}は現在プレイできません。他のゲームに移り、{1}分後に再試行します。</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] 自動繁殖中は{0}をスキップします。</value>
+  </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] 停止するまでオフィシャルトーナメントに参加し続けます。</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメントへの参加を停止しました。</value>
+  </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] 残り試合がなくなるまでカードバトルルームの大会に参加します。</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会を終了しました：{0}戦{1}勝、今回{2}ポイント。</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] まだ対戦相手の募集に登録されています。次の対戦は自分で参加するか、カードバトルルームから退出してください。</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会はホームワールドでのみ参加できます。</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] 現在、カードバトルルームの大会は開催されていません。</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会を続行できないため、終了します。</value>
+  </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] カード集めツアーを開始しました。未所持カードを持つNPC：{0}。まだ対戦できないNPC：{1}。</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] カード集めツアーを終了しました。新カード：{0}、対戦数：{1}。</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：{0}はいったん後回しにします（対戦数：{1}）。</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：カードバトルルームに入れなかったため、そこのNPCはいったん後回しにします。</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：残りの未所持カードを持つNPCとは、今は対戦できません。</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：次の対戦に必要なMGPが足りません。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] NPCから入手できるカードはすべて揃っています。</value>
+  </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] 大会の受付と話せませんでした。</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会の賞品を受け取りました。</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] 今受け取れるカードバトルルームの大会の賞品はありません。</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] NPCとの対戦中に大会の対戦が流れました。今回はもうNPCとは対戦しません。</value>
+  </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] 余ったカードを売りにトリプルトライアド・トレーダーへ向かいます。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] トリプルトライアド・トレーダーで余ったカードを売れませんでした。</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] 余ったトリプルトライアドのカードを {0} MGP で売りました。</value>
+  </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>選んだ名前をチョコボに付けられなかったため、ゲームが提案した名前になります。</value>
+  </data>
+</root>

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve">
+    <value>[Saucy] Arrivé à {0}. Début de Triple Triade…</value>
+  </data>
+  <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainer a terminé ; reprise de l’automatisation.</value>
+  </data>
+  <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
+    <value>[Saucy] Pause AutoRetainer expirée ; reprise de l’automatisation.</value>
+  </data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Courses de chocobos a terminé {0} courses. Désactivation.</value>
+  </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] Courses de chocobos lance désormais des courses avec récompenses. Votre ancien parcours ne donnait ni expérience ni MGP. Vous pouvez le rétablir sur la page Courses de chocobos.</value>
+  </data>
+  <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
+    <value>[Saucy] Impossible d’entrer dans ce JACTA. En attente du prochain.</value>
+  </data>
+  <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve">
+    <value>[Saucy] Deck {0} introuvable dans la liste.</value>
+  </data>
+  <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve">
+    <value>[Saucy] Impossible de lancer une partie de Triple Triade avec ce PNJ.</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadNPC" xml:space="preserve">
+    <value>[Saucy] PNJ de Triple Triade inaccessible.</value>
+  </data>
+  <data name="CouldNotTravelToXX" xml:space="preserve">
+    <value>[Saucy] Trajet vers {0} impossible : {1}</value>
+  </data>
+  <data name="CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO" xml:space="preserve">
+    <value>[Saucy] Deck recommandé inutilisable. Choisissez un deck ou essayez une autre option.</value>
+  </data>
+  <data name="CouldNotVerifyTripleTriadUnlockForX" xml:space="preserve">
+    <value>[Saucy] Déblocage de Triple Triade invérifiable pour {0}.</value>
+  </data>
+  <data name="DisabledXAndXToEnableX" xml:space="preserve">
+    <value>{0} et {1} désactivé(s) pour activer {2}.</value>
+  </data>
+  <data name="DisabledXToEnableX" xml:space="preserve">
+    <value>{0} désactivé pour activer {1}.</value>
+  </data>
+  <data name="EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt" xml:space="preserve">
+    <value>[Saucy] Activez As de l’air ou le déplacement automatique pour un JACTA activé avant de commencer.</value>
+  </data>
+  <data name="FarmingAllNPCCardsOnce" xml:space="preserve">
+    <value>[Saucy] Collecte de toutes les cartes des PNJ en un exemplaire.</value>
+  </data>
+  <data name="FixedMatchCountEnabledXMatches" xml:space="preserve">
+    <value>[Saucy] Nombre de matchs fixe : {0} matchs.</value>
+  </data>
+  <data name="GATERunnerStarted" xml:space="preserve">
+    <value>[Saucy] Automatisation des JACTA lancée.</value>
+  </data>
+  <data name="GATERunnerStopped" xml:space="preserve">
+    <value>[Saucy] Automatisation des JACTA arrêtée.</value>
+  </data>
+  <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
+    <value>[Saucy] JACTA arrêtés. Fin du tour en cours d’abord.</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
+    <value>[Saucy] Installez ou mettez à jour MappingTheRealm pour rejoindre les PNJ depuis Saucy.</value>
+  </data>
+  <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] Frappe Fatale : {0} matchs joués. File auto désactivée.</value>
+  </data>
+  <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve">
+    <value>[Saucy] MappingTheRealm est occupé. Réessayez bientôt.</value>
+  </data>
+  <data name="MGCCapReachedKeyboundBrawlerAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] Limite de MGC atteinte. File auto de Frappe Fatale désactivée.</value>
+  </data>
+  <data name="MovingToX" xml:space="preserve">
+    <value>[Saucy] Déplacement vers {0}…</value>
+  </data>
+  <data name="NavigationTimedOut" xml:space="preserve">
+    <value>[Saucy] Délai de navigation dépassé.</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>quête n°{0}</value>
+  </data>
+  <data name="SelectingFirstDeck" xml:space="preserve">
+    <value>[Saucy] Sélection du premier deck…</value>
+  </data>
+  <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
+    <value>[Saucy] Navigation et automatisation arrêtées.</value>
+  </data>
+  <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve">
+    <value>[Saucy] Navigation, trajets et automatisation de Triple Triade arrêtés.</value>
+  </data>
+  <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve">
+    <value>[Saucy] Arrêt après le premier gain de carte.</value>
+  </data>
+  <data name="StopTheOtherGameAutomationBeforeStartingTheGATERunner" xml:space="preserve">
+    <value>[Saucy] Arrêtez l’automatisation des autres jeux avant de lancer les JACTA.</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV" xml:space="preserve">
+    <value>[Saucy] L’Arène Triple Triade est une instance de l’Outil de mission.
+Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
+  </data>
+  <data name="ThisNPC" xml:space="preserve">
+    <value>ce PNJ</value>
+  </data>
+  <data name="TravelToXWasCancelled" xml:space="preserve">
+    <value>[Saucy] Trajet vers {0} annulé.</value>
+  </data>
+  <data name="TripleTriadAutomationEnabled" xml:space="preserve">
+    <value>[Saucy] Automatisation de Triple Triade activée.</value>
+  </data>
+  <data name="TripleTriadIsNotAvailableWithXUnlockedYetAborting" xml:space="preserve">
+    <value>[Saucy] Triple Triade indisponible avec {0} (déblocage requis ?). Abandon.</value>
+  </data>
+  <data name="UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay" xml:space="preserve">
+    <value>[Saucy] Commande inconnue. Disponibles : /saucy, /saucy stop, /saucy d, /saucy tt go | stop | play &lt;n&gt; | cards any | cards all</value>
+  </data>
+  <data name="UsageSaucyTtPlayNumberOfMatches" xml:space="preserve">
+    <value>[Saucy] Utilisation : /saucy tt play &lt;nombre de matchs&gt;</value>
+  </data>
+  <data name="UsingGameRecommendedDeck" xml:space="preserve">
+    <value>[Saucy] Deck recommandé par le jeu utilisé…</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>« {0} »</value>
+  </data>
+  <data name="XEntryIsOpenForXMinutesX" xml:space="preserve">
+    <value>[Saucy] Inscriptions à {0} ouvertes pendant {1} minutes. {2}.</value>
+  </data>
+  <data name="XGATEIsStartingTravellingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] Le JACTA {0} commence. Déplacement après le tour en cours.</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYet" xml:space="preserve">
+    <value>[Saucy] Triple Triade de {0} non débloquée.</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteOneOfX" xml:space="preserve">
+    <value>[Saucy] Triple Triade de {0} non débloquée — terminez une de ces quêtes : {1}.</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteXFirst" xml:space="preserve">
+    <value>[Saucy] Triple Triade de {0} non débloquée — terminez d’abord {1}.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromXFarmingMGPInstead" xml:space="preserve">
+    <value>[Saucy] Toutes les cartes de {0} obtenues. Collecte de MGP à la place.</value>
+  </data>
+  <data name="SkippingTheXGATEX" xml:space="preserve">
+    <value>[Saucy] JACTA {0} ignoré : {1}</value>
+  </data>
+  <data name="GateSkipBossModNotLoaded" xml:space="preserve">
+    <value>Boss Mod n’est pas chargé. Un autre plugin l’a peut-être déchargé.</value>
+  </data>
+  <data name="GateSkipAutoMovementOff" xml:space="preserve">
+    <value>le déplacement automatique est désactivé dans sa page.</value>
+  </data>
+  <data name="CouldNotReachASummoningBellHeadingBack" xml:space="preserve">
+    <value>[Saucy] Impossible d'atteindre une sonnette ; retour au Gold Saucer.</value>
+  </data>
+  <data name="RetainersReadyGoingToBellAfterThisRound" xml:space="preserve">
+    <value>[Saucy] Servants prêts : direction la sonnette la plus proche après cette partie.</value>
+  </data>
+  <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] Le déplacement nécessite MappingTheRealm.</value>
+  </data>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] Direction l’hôtesse du Méga Cactpot.</value>
+  </data>
+  <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>[Saucy] Direction le PNJ d'inscription de Frappe Fatale.</value>
+  </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Mahjong domien a terminé {0} parties. Désactivation.</value>
+  </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] Mahjong domien a rencontré une erreur et a été désactivé. Si une partie est en cours, terminez-la vous-même.</value>
+  </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] Votre chocobo a atteint le rang {0}. Courses de chocobos est désactivé. Ensuite : {1}</value>
+  </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] Un imprévu est survenu, Saucy s’est donc arrêté. Plus rien ne sera acheté.</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] À vous de jouer : répondez vous-même à la dresseuse. La mise à la retraite est irréversible.</value>
+  </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est terminé : votre chocobo de pedigree 9 a atteint le rang 50.</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est arrêté.</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique s’est arrêté à cette étape : {0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est arrêté : aucun certificat de chocobo retraité ou de jeune chocobo dans votre inventaire. Saucy ne recommence pas de lui-même.</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] Les inscriptions au tournoi officiel sont ouvertes. Départ après la partie en cours.</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] Impossible de jouer ce tournoi officiel. Nouvel essai au prochain.</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] Tournoi officiel terminé : place {0} avec {1} points.</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] L’automatisation des JACTA nécessite MappingTheRealm.</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0} ne fonctionne pas pour le moment. Passage à autre chose, nouvel essai dans {1} minutes.</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] {0} est ignoré tant que l’élevage automatique est actif.</value>
+  </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] Participation aux tournois officiels jusqu’à ce que vous arrêtiez.</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] Participation aux tournois officiels arrêtée.</value>
+  </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] Tournoi de l’Arène Triple Triade : je joue jusqu’à épuisement de vos matchs.</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] Tournoi de l’Arène Triple Triade arrêté : {0} joués, {1} gagnés, {2} points cette fois.</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] Vous êtes toujours sur la liste d’attente. Acceptez vous-même le prochain match ou quittez l’Arène Triple Triade.</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] Le tournoi de l’Arène Triple Triade n’est possible que sur votre Monde d’origine.</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] Aucun tournoi n’est en cours à l’Arène Triple Triade.</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] Impossible de continuer le tournoi de l’Arène Triple Triade, arrêt.</value>
+  </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes commencée. PNJ avec des cartes manquantes : {0}. Pas encore jouables : {1}.</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes arrêtée. Nouvelles cartes : {0}, matchs : {1}.</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : {0} est laissé de côté pour l’instant (matchs joués : {1}).</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : impossible d’entrer dans l’Arène Triple Triade, ses PNJ sont laissés de côté pour l’instant.</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : impossible de jouer pour l’instant contre les PNJ qui ont les cartes restantes.</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : pas assez de MGP pour le prochain match.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] Vous avez toutes les cartes que les PNJ peuvent donner.</value>
+  </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] Impossible de parler à la personne chargée du tournoi.</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] Votre récompense du tournoi de l’Arène Triple Triade a été récupérée.</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] Aucune récompense du tournoi de l’Arène Triple Triade à récupérer pour l’instant.</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] Le match de tournoi n’a pas attendu la fin du match contre le PNJ. Plus de matchs contre des PNJ pendant cette session.</value>
+  </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] Direction le marchand de Triple Triade pour vendre les cartes en trop.</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] Impossible de vendre les cartes en trop au marchand de Triple Triade.</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] Cartes de Triple Triade en trop vendues pour {0} MGP.</value>
+  </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>Impossible de donner à votre chocobo le nom choisi ; il garde celui proposé par le jeu.</value>
+  </data>
+</root>

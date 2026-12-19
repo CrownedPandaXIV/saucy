@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>VBM AIプリセットを有効にし、Boss ModのSlice is Rightモジュールが危険地帯からの経路を案内できるようにします。</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>サウンドも再生する</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>ミニゲームの残り時間がこの値を超えている間は常にダブルダウンします。次のラウンドに足りない場合は精算します。</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>自動移動（Boss Mod VBM AI）</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>自動移動（vnavmesh）</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>サボテンダー</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>次のダブルダウンで精算し、報酬受け取り後に自動化を停止します。</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>精算するラウンド数</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>シェルダレー諸島：洞窟ルート</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>シェルダレー諸島：河川ルート</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>シェルダレー諸島：海路</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>救出！ ミニオンレスキュー</value>
+  </data>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>/saucy jumbo go を使うか、自分で当選くじ交換窓口に話しかけてください。Saucyが賞品を受け取り、その後ジャンボくじテンダーの販売員まで移動して、購入時の会話と確認を処理します。</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>次回</value>
+  </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>レース間の待ち時間（秒）</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>勝利のみ数える</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>有効にしたG.A.T.E.を順番にプレイします：出撃！ エアフォースパイロット、一閃！ 斬魔・デ・三昧、暴風！ はないきフンガー。MappingTheRealmが必要です。一閃！ 斬魔・デ・三昧にはBoss Modと自動移動も必要です。はないきフンガーには自動移動が必要です。</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>デイリー3×3スクラッチ</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>次の申請までの待機時間（秒）</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>難易度</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>落下する刃を避ける</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>1ゲームで指定したラウンド数に勝つまでダブルダウンし、その後報酬を受け取ります。</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に刃と範囲攻撃のマーカーを表示します。</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>コンテンツファインダーの準備完了時にも精算しますが、自動化は有効のままです。</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>自動申請を有効にする</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>終了まで {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>受付終了まで {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>イベントスクウェア</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>イベントスクウェアのルート</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>現在のラウンドを終了中</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>Saucyが探すときの刻み幅です。当たりがないままラウンドが終わる場合は値を下げてください。</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>申請中</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>アイテム</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>遅延補正</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>空中の宝箱へのジャンプと進路変更を少し早めます。Pingが高い場合は上げてください。</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>挑戦！ ジャンピングアスレチック</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>空欄の券は購入時にランダムな番号になります。</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>手動入力を検出、操作を一時停止中（{0:F1}秒）</value>
+  </data>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealmとvnavmeshが必要です。Boss Modは任意で、一閃！ 斬魔・デ・三昧での回避に使います。AutoRetainerは任意で、呼び鈴へ立ち寄るときに使います。</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>1文字あたりの最大入力時間（ms）</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>1文字あたりの最小入力時間（ms）</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>次のラウンドに必要な最小秒数</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>モルボル</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>左へ移動</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>右へ移動</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>近くにファイナー・マイナーの筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>近くにアウト・オン・ア・リムの筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>希望レーンなし</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>受付開始時にチャットで通知</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>番号選択</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>攻撃アイテム</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>対戦開始時にウィンドウを開く</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>任意。一閃！ 斬魔・デ・三昧の危険を回避します。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>G.A.T.E.中の自動回避に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>安全地帯への自動移動に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>移動にのみ必要な任意のプラグインです。導入すると、/saucy jumbo go でどこからでも当選くじ交換窓口へ移動でき、その後ジャンボくじテンダーの販売員までSaucyが移動します。</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>受付NPCまで歩くための任意のプラグインです。/saucy brawler go でも使います。</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>安全地帯にいないとき、そこまで経路探索して移動します。</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に統計上の安全地帯まで経路探索して移動します。</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>G.A.T.E.をプレイ中</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>ゴールドソーサーでデイリースクラッチを開くと、ミニくじテンダーを自動でプレイします。</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>ゴールドソーサーG.A.T.E.の予測スケジュール</value>
+  </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>希望レーン</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>一閃！ 斬魔・デ・三昧のボスモジュール（危険地帯）と、G.A.T.E.中にSaucyが有効化するVBM AIプリセットを提供します。Boss Modの設定でゴールドソーサーの一閃！ 斬魔・デ・三昧モジュールを有効にしてください。</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>サボテンダーを殴る</value>
+  </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>申請しています</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>レース設定</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残りレース：{0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>レース回数</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>レース中</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>ランダム</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>レアアイテム</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>必須。MappingTheRealm が使用する徒歩経路を探し、暴風！ はないきフンガーで安全地帯まで移動します。</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>必須。G.A.T.E.会場、カフ ア カーとアウト・オン・ア・リムの筐体へ移動します。</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>G.A.T.E.の合間の動作に戻っています</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>ライドシューティングのミニゲーム</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>ラウンドスクウェア</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>ラウンドスクウェアのルート</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>ファイナー・マイナーの筐体で有効にすると自動でプレイします。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>アウト・オン・ア・リムの筐体で有効にすると自動でプレイします。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>有効にすると自動でプレイし、出撃！ エアフォースパイロットのライドシューティングを代行します。</value>
+  </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucyはこのレーン上かその間にとどまろうとします。レーン1は一番左です。</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucyは有効にしたアイテムを役立つときに使います。例えば攻撃アイテムは1位でないときだけ使います。</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>上からG.A.T.E.を1つ以上選択してください。</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>自己強化</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に統計上の安全地帯を表示します。</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>さらに{0}件表示</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>最初のスイングの間隔です。通常はデフォルト値で問題ありません。</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>番号を指定</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>開始まで {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>統計上の安全地帯</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>刻み幅</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>次のダブルダウンで停止</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>MGC上限の{0}で停止</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>斧を振る</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>シルフ領風特設アスレチック</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>ニーム浮遊遺跡風特設アスレチック</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>ベラフディア遺跡風特設アスレチック</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>アウト・オン・ア・リムより難しく、失敗しやすいゲームです。精算または失敗するまで続けます。タイタンでは勝つより失敗する可能性が高くなります。</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>現在のアクションシグネチャはこのゲームバージョンに対応していません。</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>1枚目（100 MGP）</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>2枚目（150 MGP）</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>3枚目（200 MGP）</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>タイタン</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>コース</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>G.A.T.E.会場へ移動中</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>対応G.A.T.E.へ移動してプレイ</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>調整</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>「{0}」の入力には{1:0.0}～{2:0.0}秒かかります。</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>今後</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>指定した試合数で停止するには、下の「固定試合数」を使用してください。</value>
+  </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>レース開始待ち</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>アウト・オン・ア・リムの筐体まで歩き、プレイ数を設定するとSaucyが自動で進行します。</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>どこからでも当選くじ交換窓口へ移動し、その後ジャンボくじテンダーの販売員へ移動します。</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>キーバウンド・ブロウラーの受付NPCへ移動します。</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>週1回の4桁くじ</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残り勝利数：{0}</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>ワンダースクウェア東（ドマ式麻雀）</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>ワンダースクウェアのルート</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>文字アクションのミニゲーム</value>
+  </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>呼び鈴に立ち寄り中</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>リテイナーの準備ができたら、G.A.T.E.の合間に呼び鈴へ立ち寄る</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>次のG.A.T.E.まで10分以上ある場合のみ。現在のラウンドを終えてから最寄りの街の呼び鈴へ行き、ゴールドソーサーへ戻ります。</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>ペース配分</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>ラストスパート開始</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucyはレース全体でスタミナが持つように配分し、レースがここまで進んだら全力で走ります。</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>アビリティ</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>アビリティを使う</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucyは有効にしたレース用ホットバーのアビリティを、役立つときに使います。パッシブアビリティは自動で効果があるため一覧にありません。</value>
+  </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>卓・対局</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>対局数</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>1位で終えた対局だけを回数に数えます。</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残り対局数: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>対局中</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>ゴールドソーサーへ移動してください</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>麻雀卓へ移動してください</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>卓へ移動中</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>着席中</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>対局を受けています</value>
+  </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>交配</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>次にすること</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>あなたの競走羽</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>所持品内の登録証</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>所持品に競走羽の登録証はありません。</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>チョコボの情報を取得中...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>コンテンツ中はチョコボの情報を取得できません。</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>ランク{0}、経験値 {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>血統レベル{0}、総合力{1}、クラス{2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>調教可能回数：{0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>交配可能回数：{0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>まずチョコボ博労から「{0}」を購入します。</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ調教師に「{0}」を渡して登録します。</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>新羽チョコボは{0}時間{1}分後（{2} {3}）に受け取れます。時間になったらベントブランチ牧場のケイトリングから受け取ります。</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>ベントブランチ牧場のケイトリングから新羽チョコボを受け取ります。</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ用具商で「{0}」を購入し、「{1}」と交配します。</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>「{0}」と「{1}」をベントブランチ牧場のケイトリングに渡し、血統レベル{2}のチョコボを交配します。</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>チョコボ調教師に「{0}」を渡して覚えさせると、レースで得る経験値が増えます。</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>ランク{0}までレースする</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>チョコボ調教師で、G3の秘製フォダーを使って残り{0}回の調教をします。</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ調教師でチョコボを引退させます。元には戻せません。</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>別れの言葉では、覚えたアビリティを褒めます。新羽チョコボに遺伝することがあります。</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>血統レベル9のチョコボの育成が完了しました。</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>チョコボのランクを確認中</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>チョコボ調教師に「{1}」を渡して「{0}」を忘れさせます。レースで覚えたアビリティが枠を使っています。</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>代わりに実行（{0} MGP）</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>チョコボスクウェアへ移動中</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>チョコボ用具商で購入中</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボ調教師と会話中</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>調教師のところへ移動</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>調教師の質問に自分で答えてください</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>代わりに実行</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>代わりに実行（{0}ギル）</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>ケイトリングのところへ移動中</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>ケイトリングと会話中</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>チョコボ博労のところへ移動中</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>チョコボ博労で購入中</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>引退時の質問に代わりに答える</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>1ステップずつ進めるボタン用：ランク40でチョコボを引退させ、「経験値アップ」を覚えていれば褒めます。この操作は取り消せません。オフの場合は会話を開くところまで行い、答えるのは自分です。自動交配では常に答えます。</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>血統レベル9まで自動で育成</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>購入、登録、アビリティの習得、レース、引退、交配まで、血統レベル9のチョコボがランク50になるまで全て自動で行います。引退は取り消せません。コンテンツ中は一時停止し、再ログイン後はオフのままです。</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>予想費用：{0} MGPと{1}ギル。別途テレポ代と、「経験値アップIII」の教本に最大{2} MGP。</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>コンテンツ中のため一時停止中</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>血統レベル9でG3フォダーを使って調教する能力：</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>調教はチェックした能力の低いものから順に、最大になるまで行います。調教回数は3つほどの能力を最大にする分しかありません。何もチェックしなければ調教しません。</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>フォダーでの調教：最大{0} MGP。</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>おすすめ（全能力を均等に）</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>チョコボレースのページで選んだコースを使います。次のG.A.T.E.まで5分以上ある場合のみ申請するため、開始に間に合います。競走羽がいない場合は次のゲームに移ります。</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>麻雀のページで選んだ対局を使います。次のG.A.T.E.まで10分以上ある場合のみ開始し、対局を途中で抜けることはありません。そのため、対局や待ち時間が長いとG.A.T.E.を逃すことがあります。</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>交配にはチョコボスクウェアのチョコボ厩務員のクエスト「{0}」が必要です。競走羽がランク40に達すると受注できます。</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Questionableにクエストを任せる</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionableが交配のクエストを進行中</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>トリプルトライアドのオフィシャルトーナメントに参加する</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.が開催中で時間に余裕があれば、先にG.A.T.E.をプレイします。パーティを組んでいる間は参加登録できません。</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>オフィシャルトーナメントに参加中</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間に遊ぶゲーム</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>リストの上から順に、目標に達しておらず、次のG.A.T.E.や大会までに終えられるゲームを遊びます。切り替えはゲームの合間にだけ行います。回数は自動巡回を開始するたびにリセットされます。</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>ゲームなし：G.A.T.E.の合間は待機します。</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>ゲームを追加</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>目標（0＝無制限）</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>終了レースランク（0＝オフ）</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>相手のカードをすべて入手するまで</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>対戦相手を選択</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>受付まで移動し、所持しているMGPで1日分のくじを購入して遊びます。</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>後で再試行</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>ゴールドソーサーへ戻り中</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>オフィシャルトーナメント</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>次回の受付開始：{0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>現在受付中</value>
+  </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>週に1回、抽選後に立ち寄ります。換金窓口で賞金を受け取り、所持しているMGPで1週間分のくじを購入します。番号はジャンボくじテンダーのページの設定を使います。</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>オフィシャルトーナメントへの移動、カード選び、対戦をすべて自動で行い、受付中は何度でも参加します。受付は2時間ごとに30分間です。合間にG.A.T.E.や他のゲームも遊ぶ場合は、G.A.T.E.の自動巡回を使ってください。こちらは受付ごとに1回だけ参加します。</value>
+  </data>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>大会に参加</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>購入、登録、アビリティの習得、レース、引退、交配を、血統レベル9のチョコボがランク50になるまで行います。MGPとギルを使い、引退は取り消せません。新羽チョコボを待つ間は次のゲームに移ります。次のG.A.T.E.まで5分以上ある場合のみ開始します。</value>
+  </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>カードバトルルームの大会</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>カードバトルルームに入り、開催中の大会に登録して、残り試合がなくなるまで対戦してから退出します。ホームワールドにいる必要があります。他のプレイヤーが必要なため、対戦相手が見つかるまで時間がかかることがあります。</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>大会に参加</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>カードバトルルームへ移動中</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>登録中</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>対戦相手を待っています</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>対戦中</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>カードバトルルームから退出中</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0}戦{1}勝、今回{2}ポイント、残り{3}試合</value>
+  </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>カード集めツアー</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>まだ持っていないカードを落とすNPCを順に訪れ、デッキを組んで、そのカードが手に入るまで対戦します。デッキが弱いNPCから始めます。負け続けるNPCや新しいカードが出ないNPCには、次の周回で再挑戦します。</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>ツアーを開始</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>新カードなしで続けるNPCごとの対戦数</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>次のNPCを選んでいます</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>{0}へ移動中</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>{0}と対戦中</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>新カード：{0}、対戦数：{1}、この周回の残りNPC：{2}</value>
+  </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>対戦相手を待つ間、NPCと対戦中</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>待っている間、ルーム内のNPCと対戦する</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>実験的な機能です。未所持カードを持つNPCを優先します。対戦相手が見つかるとすぐに参加登録し、NPCとの対戦を終えてから大会の対戦に進みます。大会の対戦が待ってくれない場合は辞退扱いになり、1日に3回辞退するとコンテンツファインダーにペナルティがつきます。</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>賞品を受け取る</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}：近くに筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>筐体の前に立っている間、自動でプレイします。</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>ハンマーを振る</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>動く的に当てる</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>小さい景品をつかむ</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>現在の作業が終わったら停止</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>今のG.A.T.E.、トーナメント、呼び鈴、またはゲームのラウンドを終えてから止まります。</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>血統ごとに比較する交配許可証の数</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>血統レベルごとにこの数だけ購入し、遺伝の星が最も良いものと交配します。1枚ごとにMGPがかかり（グレード1で640～グレード9で2,950）、空きの所持枠が必要です。</value>
+  </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>雛が育つ間にG.A.T.E.に参加する</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>オフの場合、雛の準備ができるまでレース用チョコボ調教師の前で待ちます。</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>余った交配許可証を捨てる</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>交配のたびに行います。次のチョコボは等級が上がるため使えず、売却も取引もできません。グレード9の許可証は残します。</value>
+  </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>新しいチョコボの名前</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>ゲームのリストにある単語だけが使えます。Saucyが登録するすべてのチョコボにこの名前が付きます。</value>
+  </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>余ったトリプルトライアドのカードを売却中</value>
+  </data>
+</root>

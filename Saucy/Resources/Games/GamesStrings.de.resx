@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Aktiviert das VBM-AI-Profil, damit das Boss-Mod-Modul für Der große Yojinbo dich aus Gefahrenzonen führt.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>Auch Ton abspielen</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>Immer verdoppeln, solange der Timer darüber liegt. Auszahlen, wenn die Zeit für keine weitere Runde reicht.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>Automatische Bewegung (Boss Mod VBM AI)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>Automatische Bewegung (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>Zwischen GATEs</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>Sabotender</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>Zahlt beim nächsten Verdoppeln aus und deaktiviert die Automatisierung nach der Belohnung.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>Nach Runden auszahlen</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>Cieldalaes: Höhlenroute</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>Cieldalaes: Flussroute</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>Cieldalaes: Seeroute</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>Rettet meinen Begleiter!</value>
+  </data>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>Nutze /saucy jumbo go oder sprich selbst mit der Glückskaktor-Kassiererin. Saucy holt deine Gewinne ab, bringt dich dann zum Jumbo-Glückskaktor-Verkäufer und übernimmt Ticketdialog und Bestätigung.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>Als Nächstes</value>
+  </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>Pause zwischen Rennen (Sekunden)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>Nur Siege zählen</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>Spielt aktivierte GATEs der Reihe nach: Luftwaffe, Feuer frei!, Der große Yojinbo und Hungaaa, Hungaaa!. Benötigt MappingTheRealm. Für Der große Yojinbo sind außerdem Boss Mod und automatische Bewegung nötig. Hungaaa, Hungaaa! benötigt automatische Bewegung.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>Tägliches 3×3-Rubbellos</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>Wartezeit vor nächster Anmeldung (Sek.)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Schwierigkeit</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>Fallenden Klingen ausweichen</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>Verdoppelt, bis so viele Runden in einem Spiel gewonnen sind, und nimmt dann die Belohnung.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>Zeigt während des GATEs Klingen- und Flächenmarkierungen.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>Bei Bereitschaft der Inhaltssuche wird ebenfalls ausgezahlt, die Automatisierung bleibt aber aktiv.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>Automatische Anmeldung</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>Endet in {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>Anmeldung schließt in {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>Varieté-Saal</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>Route zum Varieté-Saal</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>Aktuelle Runde wird beendet</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>Wie groß die Suchschritte von Saucy sind. Verringere den Wert, wenn Runden ohne Treffer enden.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>In der Warteschlange</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Gegenstände</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>Latenzausgleich</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>Springt nach fliegenden Truhen und lenkt etwas früher. Erhöhe den Wert bei hohem Ping.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>Kaktor-Kletterwand</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>Lass ein Ticket leer, um diese Zahl zufällig zu wählen.</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>Eigene Eingabe erkannt, Steuerung pausiert ({0:F1} s)</value>
+  </data>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm und vnavmesh sind erforderlich. Boss Mod ist optional und hilft beim Ausweichen in Der große Yojinbo. AutoRetainer ist optional, für Besuche an der Krämerklingel.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Max. Tippzeit pro Zeichen (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Min. Tippzeit pro Zeichen (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>Mindestsekunden für weitere Runde</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>Morbol</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>nach unten</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>nach links</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>nach rechts</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>nach oben</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Kein Minenmeister-Automat in der Nähe. Geh näher an den Automaten.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Kein Axt-im-Wald-Automat in der Nähe. Geh näher an den Automaten.</value>
+  </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>Keine bevorzugte Spur</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>Bei Anmeldungsbeginn im Chat benachrichtigen</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>Zahlenauswahl</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>Angriffsgegenstände</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>Fenster bei Spielbeginn öffnen</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>Optional. Weicht in Der große Yojinbo Gefahren aus.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>Optionales Plugin zum automatischen Ausweichen im GATE. Markierungen funktionieren auch ohne.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>Optionales Plugin für automatische Bewegung zum sicheren Punkt. Markierungen funktionieren auch ohne.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>Optional, nur für den Weg nötig. Damit bringt dich /saucy jumbo go von überall zur Glückskaktor-Kassiererin, und Saucy kann dich danach zum Jumbo-Glückskaktor-Verkäufer bringen.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>Optionale Plugins, um zum Anmelde-NPC zu laufen; auch für /saucy brawler go.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>Findet automatisch den Weg zum sicheren Punkt, wenn du nicht dort stehst.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Findet während des GATEs automatisch den Weg zum statistisch sichersten Punkt.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>GATE läuft</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>Spielt Mini-Glückskaktor automatisch, wenn du am Gold Saucer das tägliche Rubbellos öffnest.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>Prognostizierter GATE-Zeitplan im Gold Saucer</value>
+  </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>Bevorzugte Spuren</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Liefert das Boss-Mod-Modul für Der große Yojinbo (Gefahrenzonen) und das von Saucy aktivierte VBM-AI-Profil. Lass das Gold-Saucer-Modul für Der große Yojinbo in den Boss-Mod-Einstellungen aktiviert.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>Auf den Sabotender hauen</value>
+  </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>Meldet an</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>Renneinstellungen</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Rennen in dieser Sitzung: {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>Anzahl Rennen</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Rennen läuft</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>Zufällig</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>Seltene Gegenstände</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>Erforderlich. Ermittelt die Laufwege von MappingTheRealm und geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>Erforderlich. Reist zu GATEs und zu den Automaten für Hau den Gilli und Axt-im-Wald.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>Zurück zur Aktivität zwischen GATEs</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>Fahr- und Schießspiel</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>Rondell</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>Route zum Rondell</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>Läuft automatisch, wenn am Minenmeister-Automaten aktiviert.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>Läuft automatisch, wenn am Axt-im-Wald-Automaten aktiviert.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>Läuft nach Aktivierung automatisch und spielt Luftwaffe, Feuer frei! für dich.</value>
+  </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy versucht, auf oder zwischen diesen Spuren zu bleiben. Spur 1 ist ganz links.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy setzt aktivierte Gegenstände ein, wenn sie helfen, zum Beispiel Angriffsgegenstände nur, wenn du nicht vorne liegst.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>Wähle oben mindestens ein GATE aus.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>Eigene Verstärkungen</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Zeigt während des GATEs den statistisch sichersten Punkt.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>{0} weitere anzeigen</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>Abstand der ersten Schläge. Der Standardwert passt für die meisten.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>Bestimmte Zahlen</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>Beginnt in {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>Statistisch sicherster Punkt</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Schritt</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>Beim nächsten Verdoppeln stoppen</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>Bei MGC-Obergrenze von {0} stoppen</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>Gestoppt</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>Das Beil schwingen</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>Sylphenland</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>Schwebende Stadt Nym</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>Belah'dias Fall</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>Dieses Spiel ist schwieriger als Axt-im-Wald, daher scheitert man leichter. Es läuft bis zur Auszahlung oder zum Scheitern. Bei Titan sind Fehlschläge wahrscheinlicher als Gewinne.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>Diese Spielversion wird von der aktuellen Aktionssignatur nicht unterstützt.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>Ticket 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>Ticket 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>Ticket 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>Titan</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>Strecke</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>Auf dem Weg zum GATE</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>Zu unterstützten GATEs reisen und teilnehmen</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Feinabstimmung</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>Das Tippen von „{0}“ dauert {1:0.0} bis {2:0.0} Sekunden.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Demnächst</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>Nutze unten „Feste Spielanzahl“, um nach einer festgelegten Anzahl Spiele zu stoppen.</value>
+  </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>Warte auf den Rennstart</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>Geh zum Axt-im-Wald-Automaten, leg die Spielanzahl fest und Saucy spielt die Runden.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>Bringt dich von überall zur Glückskaktor-Kassiererin und danach zum Jumbo-Glückskaktor-Verkäufer.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Bringt dich zum Anmelde-NPC des Tastenschlägers.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>Wöchentliche 4-stellige Lotterie</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Siege in dieser Sitzung: {0}</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>Platz der Wunder (Ost)</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>Route zum Platz der Wunder</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>Wortaktionsspiel</value>
+  </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>Besuche eine Krämerklingel</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>Zwischen GATEs eine Krämerklingel besuchen, wenn Gehilfen bereit sind</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>Nur wenn das nächste GATE mindestens 10 Minuten entfernt ist. Saucy beendet die aktuelle Runde, geht zur nächsten Krämerklingel in der Stadt und bringt dich dann zum Gold Saucer zurück.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>Endspurt ab</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy teilt die Ausdauer so ein, dass sie für das ganze Rennen reicht, und sprintet ab diesem Fortschritt mit voller Kraft.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>Fähigkeiten</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>Fähigkeiten einsetzen</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy setzt die aktivierten Fähigkeiten aus deiner Rennleiste ein, wenn sie helfen. Passive Fähigkeiten wirken von selbst und stehen nicht in der Liste.</value>
+  </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>Tisch oder Partie</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>Zu spielende Partien</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>Nur Partien, die du als Erster beendest, zählen zur Anzahl.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Partien in dieser Sitzung: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>Spielt</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>Geh zum Gold Saucer</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>Geh zu den Mahjong-Tischen</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>Läuft zum Tisch</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>Setzt sich</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>Nimmt die Herausforderung an</value>
+  </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>Zucht</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Nächster Schritt</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>Dein Renn-Chocobo</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>Chocobo-Papiere in deinem Inventar</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>Keine Renn-Chocobo-Papiere im Inventar.</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>Dein Chocobo wird gelesen ...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>Dein Chocobo kann während eines Inhalts nicht gelesen werden.</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>Rang {0}, Routine {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>Zuchtqualität {0}, Wertung {1}, Klasse {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>Derzeit mögliche Trainingseinheiten: {0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>Mögliche Paarungen: {0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>Kaufe zum Start „{0}“ bei der Chocobo-Pflegerin.</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Gib „{0}“ bei der Trainerin am Chocobo-Platz ab, um den Chocobo zu registrieren.</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>Dein Jung-Chocobo ist in {0} Std. {1} Min. bereit (am {2} um {3}). Hole ihn dann bei Kätering auf Gut Zwieselgrund ab.</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>Hole deinen Jung-Chocobo bei Kätering auf Gut Zwieselgrund ab.</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>Kaufe „{0}“ bei der Händlerin am Chocobo-Platz, um mit „{1}“ zu züchten.</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>Bringe „{0}“ und „{1}“ zu Kätering auf Gut Zwieselgrund, um einen Chocobo mit Zuchtqualität {2} zu züchten.</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>Lass ihm von der Trainerin „{0}“ beibringen, damit er in Rennen mehr Routine erhält.</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>Rennen bis Rang {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>Nutze deine {0} Trainingseinheiten bei der Trainerin mit Spezial-Futter III.</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Versetze deinen Chocobo bei der Trainerin am Chocobo-Platz in den Ruhestand. Das kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>Lobe beim Abschied die erlernte Fähigkeit. Ein Jung-Chocobo kann sie dann erben.</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>Dein Chocobo mit Zuchtqualität 9 ist voll aufgezogen.</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>Rang deines Chocobos wird geprüft</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>Lass die Trainerin „{0}“ mit „{1}“ entfernen. Rennen bringen Fähigkeiten bei, und diese belegt den Platz.</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>Für mich erledigen ({0} MGP)</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>Unterwegs zum Chocobo-Platz</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>Einkauf bei der Händlerin</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Bei der Trainerin</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>Zur Trainerin bringen</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>Du bist dran: Antworte der Trainerin</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>Für mich erledigen</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>Für mich erledigen ({0} Gil)</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>Unterwegs zu Kätering</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>Im Gespräch mit Kätering</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>Unterwegs zur Chocobo-Pflegerin</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>Einkauf bei der Chocobo-Pflegerin</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>Die Fragen zum Ruhestand für mich beantworten</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>Für die Einzelschritt-Schaltfläche: Auf Rang 40 versetzt Saucy deinen Chocobo in den Ruhestand und lobt „Schneller Lerner“, falls er es gelernt hat. Das kann nicht rückgängig gemacht werden. Wenn aus, öffnet Saucy das Gespräch und du antwortest selbst. Die automatische Zucht antwortet immer.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>Automatisch bis Zuchtqualität 9 züchten</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy erledigt jeden Schritt selbst: kaufen, registrieren, beibringen, Rennen laufen, in den Ruhestand versetzen und züchten, bis du einen Chocobo mit Zuchtqualität 9 auf Rang 50 hast. Der Ruhestand kann nicht rückgängig gemacht werden. In Inhalten pausiert es, und nach einem erneuten Einloggen bleibt es aus.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>Erwartete Kosten: {0} MGP und {1} Gil, dazu Teleports und bis zu {2} MGP für Handbücher zu „Schneller Lerner III“.</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>Pausiert, solange du in einem Inhalt bist</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>Mit Spezial-Futter III bei Zuchtqualität 9 trainieren:</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Die Trainingseinheiten gehen an die angekreuzten Werte, den niedrigsten zuerst, bis sie voll sind. Es gibt nur genug Einheiten für etwa drei Werte. Nichts angekreuzt heißt kein Training.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>Training mit Futter: bis zu {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>Empfohlen (alle Werte gleichmäßig)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>Nutzt die Strecke von der Seite „Chocobo-Rennen“. Meldet nur an, wenn das nächste GATE mindestens 5 Minuten entfernt ist, damit du rechtzeitig zurück bist. Ohne Renn-Chocobo spielt Saucy das nächste Spiel.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>Nutzt die Partie von der Mahjong-Seite. Startet nur, wenn das nächste GATE mindestens 10 Minuten entfernt ist, und verlässt eine Partie nie vorzeitig. Durch eine lange Partie oder Warteschlange kannst du daher ein GATE verpassen.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>Für die Zucht brauchst du den Auftrag „{0}“ von der Chocobo-Pflegerin am Chocobo-Platz. Du bekommst ihn, sobald einer deiner Renn-Chocobos Rang 40 erreicht hat.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Auftrag von Questionable erledigen lassen</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable erledigt den Auftrag für die Zucht</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>An Manderville-Turnieren (Triple Triad) teilnehmen</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>Alle zwei Stunden, sobald die Anmeldung öffnet, beendet Saucy die aktuelle Runde, meldet dich an, wählt die Karten, spielt alle drei Runden und kehrt zurück. Ist ein GATE offen und bleibt genug Zeit, spielt es zuerst das GATE. In einer Gruppe ist keine Anmeldung möglich.</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>Beim Manderville-Turnier</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>Spiele zwischen den GATEs</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy spielt das erste Spiel der Liste, das sein Ziel noch nicht erreicht hat und vor dem nächsten GATE oder Turnier noch passt. Gewechselt wird nur zwischen zwei Runden. Die Zähler beginnen bei jedem Start der GATE-Automatik von vorn.</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>Keine Spiele: Saucy wartet zwischen den GATEs.</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>Spiel hinzufügen</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>Ziel (0 = kein Limit)</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>Stopp bei Rennrang (0 = aus)</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>Bis ich alle ihre Karten besitze</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>Gegner wählen</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Geht zum Händler, kauft die täglichen Lose mit deinen MGP und spielt sie.</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>fertig</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>später erneut</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>Auf dem Weg zurück zum Gold Saucer</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>Manderville-Turnier</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>Nächste Anmeldung: {0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>Die Anmeldung ist jetzt offen</value>
+  </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Einmal pro Woche, nach der Ziehung: holt an der Kasse deine Gewinne ab und kauft dann beim Händler mit deinen MGP die Lose der Woche. Nutzt die Zahlen von der Seite „Jumbo-Glückskaktor“.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>Geht zum Manderville-Turnier, wählt die Karten und spielt für dich, immer wieder, solange die Anmeldung offen ist. Sie öffnet alle zwei Stunden für 30 Minuten. Wenn du dazwischen auch GATEs und andere Spiele willst, nutze die GATE-Automatik: Sie spielt ein Turnier pro Anmeldung.</value>
+  </data>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>Turniere spielen</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>Kauft, registriert, bringt bei, läuft Rennen, versetzt in den Ruhestand und züchtet, bis du einen Chocobo mit Zuchtqualität 9 auf Rang 50 hast. Das kostet MGP und Gil, und der Ruhestand kann nicht rückgängig gemacht werden. Solange ein Jung-Chocobo noch nicht bereit ist, spielt Saucy das nächste Spiel. Beginnt nur, wenn das nächste GATE mindestens 5 Minuten entfernt ist.</value>
+  </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>Weltensalon-Turnier</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>Geht in den Weltensalon, meldet dich zum laufenden Turnier an, spielt, bis deine Partien aufgebraucht sind, und geht dann wieder. Du musst auf deiner Stammwelt sein. Dafür braucht es andere Spieler, daher kann die Gegnersuche dauern.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>Turnier spielen</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>Auf dem Weg in den Weltensalon</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>Anmeldung läuft</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>Warten auf einen Gegner</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>Partie läuft</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>Verlassen des Weltensalons</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0} gespielt, {1} gewonnen, {2} Punkte diesmal, {3} Partien übrig</value>
+  </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>Kartentour</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>Reist zu jedem NPC, von dem dir noch Karten fehlen, baut ein Deck und spielt, bis diese Karten gefallen sind. Beginnt mit den schwächsten Decks. NPCs, gegen die du ständig verlierst oder die nichts Neues hergeben, kommen in der nächsten Runde noch einmal dran.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>Tour starten</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>Partien pro NPC ohne neue Karte</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>Wähle den nächsten NPC</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>Unterwegs zu {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>Spiele gegen {0}</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>Neue Karten: {0}, Partien: {1}, NPCs übrig in dieser Runde: {2}</value>
+  </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>Spiele gegen einen NPC, bis ein Gegner gefunden ist</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>Beim Warten gegen NPCs im Salon spielen</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>Experimentell. Spielt zuerst gegen NPCs, von denen dir noch Karten fehlen. Wird ein Gegner gefunden, meldet Saucy dich sofort an und spielt die NPC-Partie noch zu Ende. Wartet die Turnierpartie nicht so lange, zählt das als Rückzug; drei Rückzüge am Tag führen zu einer Sperre der Inhaltssuche.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>Preis abholen</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}: kein Automat in der Nähe. Geh näher heran.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>Spielt von selbst, solange du am Automaten stehst.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>den Hammer schwingen</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>das wandernde Ziel treffen</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>den kleinen Preis greifen</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>Nach der aktuellen Aufgabe stoppen</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>Saucy beendet das aktuelle GATE, Turnier, den Klingelbesuch oder die Spielrunde und hört dann auf.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>Deckerlaubnisse zum Vergleichen je Stammbaum</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>Saucy kauft so viele pro Stammbaumstufe und züchtet mit der, deren Genetik-Sterne am meisten bringen. Jede kostet MGP (640 auf Stufe 1 bis 2.950 auf Stufe 9) und braucht einen freien Inventarplatz.</value>
+  </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>GATEs spielen, während das Küken wächst</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>Wenn aus, wartet Saucy beim Rennchocobo-Trainer, bis das Küken bereit ist.</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>Übrige Deckerlaubnisse wegwerfen</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>Passiert nach jedem Decken. Dein nächster Chocobo hat eine höhere Stufe und kann sie nicht nutzen; verkaufen oder handeln kann man sie nicht. Erlaubnisse der Stufe 9 werden behalten.</value>
+  </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>Name für neue Chocobos</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>Das Spiel erlaubt nur Wörter aus seiner eigenen Liste. Jeder Chocobo, den Saucy registriert, bekommt diesen Namen.</value>
+  </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>Verkaufe überzählige Triple-Triad-Karten</value>
+  </data>
+</root>
