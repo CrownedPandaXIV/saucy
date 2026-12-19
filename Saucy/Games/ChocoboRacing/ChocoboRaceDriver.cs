@@ -57,6 +57,7 @@ internal static unsafe class ChocoboRaceDriver
     private const long GoAroundCommitMs = 2500;
     private const long DriveStaleMs = 500;
     private const float SteerStart = 0.35f;
+    private const float PickupTolerance = 0.5f; // yalms: going for a panel or coffer, steering corrects until this close
     private const float SteerStop = 0.12f;
     private const float LaneSnap = 0.3f; // lanes from the target at which the game likely clamps the chocobo onto it
     private const float TurnAcceleration = 3.4f; // yalms/s², fitted from race logs (2.6 lanes/s² at the median 1.3 yalm lane)
@@ -123,6 +124,8 @@ internal static unsafe class ChocoboRaceDriver
     private static readonly List<float> ShortestTurns = [];
     private static (float Lateral, float Speed, long At)? drift;
     private static (ulong Id, bool Bad, int DodgeLane)? commitment;
+    private static bool steeringForPickup; // this frame's target is a panel or coffer: steer to it in yalms, not lanes
+    private static (ulong Id, uint BaseId, float Closest, float LateralThen, float Target)? pickup; // for the race log
 
     public static bool IsPausedForManualInput => !EzThrottler.Check("Saucy.ChocoboRacing.ManualInput");
 
@@ -145,6 +148,13 @@ internal static unsafe class ChocoboRaceDriver
 
     // For the race log: the items and abilities used since the log last took them, as item:id or ability:id.
     internal static readonly List<string> Used = [];
+
+    // For the race log: each panel or coffer gone for, once passed, as baseId:closest:lateral:target, with the closest
+    // distance across the ground in yalms and where across the track (in lanes) the chocobo and the pickup were then.
+    internal static readonly List<string> Passed = [];
+
+    // For the race log: the panel or coffer being gone for now, as baseId:distance.
+    public static string Pickup { get; private set; } = "";
 
     private static string steerReason = "";
 
@@ -248,6 +258,9 @@ internal static unsafe class ChocoboRaceDriver
         caltropDodge = null;
         settleUntil = 0;
         commitment = null;
+        steeringForPickup = false;
+        pickup = null;
+        Pickup = "";
         insideLane = -1;
         insideLaneCheckedAt = 0;
         ChocoboRaceCorners.Reset();
@@ -479,10 +492,13 @@ internal static unsafe class ChocoboRaceDriver
         var off = goal - Rest(0f, 0);
         var direction = off > 0f ? 1 : -1;
         var counterSteer = direction == -lastTurnEnd.Sign && now - lastTurnEnd.At < CounterSteerWindowMs;
+        // Going for a panel or coffer, the chocobo has to pass within about a yalm of it. The thresholds below are in
+        // lanes, and on a wide stretch (lanes 2.3 yalms apart) they left it 1 to 1.7 yalms off, so there they are capped.
+        var tolerance = steeringForPickup ? PickupTolerance / MathF.Max(laneWidth, 0.1f) : float.MaxValue;
         // A turn is only worth starting if even a tap leaves the chocobo nearer the goal than not turning. The turn model
         // makes a tap about three times too big, which blocked every single lane change, so a measured tap is used here.
-        if (MathF.Abs(goal - lateral) <= LaneSnap ||
-            MathF.Abs(off) <= (counterSteer ? CounterSteerStart : drift != null ? SlideRestart : SteerStart) ||
+        if (MathF.Abs(goal - lateral) <= MathF.Min(LaneSnap, tolerance) ||
+            MathF.Abs(off) <= MathF.Min(counterSteer ? CounterSteerStart : drift != null ? SlideRestart : SteerStart, tolerance) ||
             MathF.Abs(off - direction * TapDistance / laneWidth) >= MathF.Abs(off))
         {
             return;
@@ -544,7 +560,9 @@ internal static unsafe class ChocoboRaceDriver
     {
         var now = Environment.TickCount64;
         var closing = WatchRacerAhead(lanes, currentLane, now);
+        steeringForPickup = false;
         var target = ChooseTarget(lanes, lateral, out var committed);
+        TrackPickup(lanes, lateral);
         if (committed && commitment?.Bad == true)
         {
             steerReason = "Dodging a purple or red panel or a hazard";
@@ -563,6 +581,7 @@ internal static unsafe class ChocoboRaceDriver
 
         if (committed)
         {
+            steeringForPickup = true;
             steerReason = "Going for a panel or box";
             return target;
         }
@@ -600,6 +619,42 @@ internal static unsafe class ChocoboRaceDriver
         steerReason = Cfg.FreeLane && Cfg.PlannedCorners ? ChocoboRaceCorners.Reason
             : target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
         return target;
+    }
+
+    // Follows the panel or coffer being gone for, for the race log: how close the chocobo gets to it, and where.
+    private static void TrackPickup(List<List<Vector3>> lanes, float lateral)
+    {
+        var current = commitment is { Bad: false } kept ? kept.Id : (ulong?)null;
+        if (pickup is { } done && done.Id != current)
+        {
+            Passed.Add(FormattableString.Invariant($"{done.BaseId}:{done.Closest:F2}:{done.LateralThen:F2}:{done.Target:F2}"));
+            if (Passed.Count > 20)
+            {
+                Passed.RemoveAt(0); // the log is off, so nothing takes them
+            }
+
+            pickup = null;
+        }
+
+        Pickup = "";
+        if (current is not { } id || Svc.Objects.FirstOrDefault(o => o.GameObjectId == id) is not { } obj)
+        {
+            return;
+        }
+
+        var position = Player.Position;
+        var distance = Vector2.Distance(new Vector2(position.X, position.Z), new Vector2(obj.Position.X, obj.Position.Z)); // coffers float
+        var target = ChocoboRaceTrack.TryGetLateral(lanes, obj.Position, out var across) ? across : float.NaN;
+        if (pickup is not { } tracked || tracked.Id != id)
+        {
+            pickup = (id, obj.BaseId, distance, lateral, target);
+        }
+        else if (distance < tracked.Closest)
+        {
+            pickup = tracked with { Closest = distance, LateralThen = lateral, Target = target };
+        }
+
+        Pickup = FormattableString.Invariant($"{obj.BaseId}:{distance:F1}");
     }
 
     // The nearest racer close by with a caltrop winding up or its ring out, and where across the track to go to keep

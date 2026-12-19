@@ -37,6 +37,7 @@ internal static unsafe class ChocoboRaceLog
     {
         Lines.Clear();
         ChocoboRaceDriver.Used.Clear();
+        ChocoboRaceDriver.Passed.Clear();
         lastTurn = default;
         savedPath = null;
     }
@@ -83,8 +84,10 @@ internal static unsafe class ChocoboRaceLog
             Lines.AppendLine("# racers: index:distance:statuses:stamina:gap:lane (gap along the track, negative when behind; lane from 0)");
             Lines.AppendLine("# blocker: index:gap:closing, the nearest racer ahead in this lane and how fast this chocobo gains on it (yalms/s); P once it is being passed");
             Lines.AppendLine("# used: items and abilities Saucy used since the last row; item(coffer) is an item used to free the slot for a chest");
+            Lines.AppendLine("# lateral: position across the track in lanes from 0; sliding: still drifting sideways after a turn");
+            Lines.AppendLine("# pickup: baseId:distance of the panel or coffer being gone for; passed: baseId:closest:lateral:target once passed (closest across the ground in yalms, lateral and target in lanes at that moment)");
             Lines.AppendLine("# before " + DescribeChocobo());
-            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects,speed,width,blocker,used");
+            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects,speed,width,blocker,used,lateral,sliding,pickup,passed");
         }
 
         var near = string.Join(' ', Svc.Objects
@@ -140,10 +143,12 @@ internal static unsafe class ChocoboRaceLog
 
         var used = string.Join(' ', ChocoboRaceDriver.Used);
         ChocoboRaceDriver.Used.Clear();
+        var passed = string.Join(' ', ChocoboRaceDriver.Passed);
+        ChocoboRaceDriver.Passed.Clear();
         var steer = ChocoboRaceDriver.State;
         var target = steer?.Target is { } aim ? Invariant($"{aim:F2}") : "";
         var stopsAt = steer is { } state ? Invariant($"{state.Rest:F2}") : "";
-        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects},{ChocoboRaceCorners.Speed:F2},{width},{blocker},{used}"));
+        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects},{ChocoboRaceCorners.Speed:F2},{width},{blocker},{used},{(steer is { } now ? Invariant($"{now.Lateral:F2}") : "")},{(steer?.Sliding == true ? 1 : 0)},{ChocoboRaceDriver.Pickup},{passed}"));
     }
 
     // At the results: adds every racer's place and time to the log saved at the finish line.
