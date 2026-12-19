@@ -91,6 +91,7 @@ internal static unsafe class ChocoboRaceDriver
     private const uint Lamed = 633;
     private const uint Distracted = 635;
     private const float CofferClearRange = 25f; // yalms before a treasure coffer to use the held item
+    private const float CofferOpenedRange = 6f; // yalms: a coffer this close is the one being opened (the item comes about 4 out)
     private const float NarrowTrackWidth = 6f; // yalms between the outer lanes below which the track counts as narrow
     private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
@@ -1037,7 +1038,8 @@ internal static unsafe class ChocoboRaceDriver
     }
 
     // A treasure coffer within `range` yalms ahead. Only one race item can be held, so a coffer reached while holding
-    // one gives nothing.
+    // one gives nothing. The coffer the item just came from is still ahead for a moment, and counting it used every
+    // item the moment it came, whatever the item rules said, so coffers this close are left out.
     private static bool IsCofferAhead(float range)
     {
         if (!ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes))
@@ -1046,7 +1048,7 @@ internal static unsafe class ChocoboRaceDriver
         }
 
         var coffers = Svc.Objects.Where(o => o.BaseId.EqualsAny(ChocoboRaceTrack.FlyingTreasures)).Select(o => o.Position).ToArray();
-        return coffers.Length > 0 && ChocoboRaceTrack.GetTargetsAhead(lanes, Player.Position, coffers).Any(t => t.Gap <= range);
+        return coffers.Length > 0 && ChocoboRaceTrack.GetTargetsAhead(lanes, Player.Position, coffers).Any(t => t.Gap > CofferOpenedRange && t.Gap <= range);
     }
 
     // Ability rules and stamina item rules from wahcobo by wah.
