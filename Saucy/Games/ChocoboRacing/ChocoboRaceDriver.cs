@@ -74,6 +74,9 @@ internal static unsafe class ChocoboRaceDriver
     private const uint Tireless = 631;
     private const uint Frenzied = 632;
     private const uint SuperSprint = 1058;
+    private const uint Lamed = 633;
+    private const uint Distracted = 635;
+    private const float CofferClearRange = 25f; // yalms before a treasure coffer to use the held item
     private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
 
@@ -160,6 +163,7 @@ internal static unsafe class ChocoboRaceDriver
         }
 
         ChocoboRaceCourse.Update(Svc.ClientState.TerritoryType, director, lanes, Player.Position);
+        ChocoboRaceCorners.TrackSpeed(Player.Position);
         var hasRacer = ChocoboRaceReader.TryGetLocalRacer(out var racer);
         if (hasRacer && racer.HasFinished)
         {
@@ -215,6 +219,7 @@ internal static unsafe class ChocoboRaceDriver
         commitment = null;
         insideLane = -1;
         insideLaneCheckedAt = 0;
+        ChocoboRaceCorners.Reset();
         StopSteering();
     }
 
@@ -313,6 +318,11 @@ internal static unsafe class ChocoboRaceDriver
     // Pacing from wahcobo by wah.
     private static bool ShouldSprint(RaceChocoboDirector.Racer racer)
     {
+        if (Cfg.AlwaysAccelerate)
+        {
+            return true;
+        }
+
         var progress = ChocoboRaceReader.GetProgressPercent();
         var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
         if (ChocoboRaceReader.HasStatus(racer, Tireless) || ChocoboRaceReader.HasStatus(racer, SuperSprint) ||
@@ -509,7 +519,8 @@ internal static unsafe class ChocoboRaceDriver
             return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
         }
 
-        steerReason = target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
+        steerReason = Cfg.FreeLane && Cfg.PlannedCorners ? ChocoboRaceCorners.Reason
+            : target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
         return target;
     }
 
@@ -520,6 +531,12 @@ internal static unsafe class ChocoboRaceDriver
         int[] sides = lane > 0 && lane < last
             ? lane <= last / 2 ? [lane + 1, lane - 1] : [lane - 1, lane + 1]
             : [lane == 0 ? 1 : last - 1];
+        // In a corner, pass on the inside rather than towards the middle, so passing does not take the corner wide.
+        var corner = Cfg.FreeLane && Cfg.PlannedCorners ? ChocoboRaceCorners.GetCornerLane(lanes, Player.Position) : -1;
+        if (corner >= 0 && sides.Length == 2 && Math.Abs(sides[1] - corner) < Math.Abs(sides[0] - corner))
+        {
+            sides = [sides[1], sides[0]];
+        }
         foreach (var side in sides)
         {
             if (!ChocoboRaceTrack.IsRacerAhead(lanes[side], Player.Position, BlockRange))
@@ -599,6 +616,13 @@ internal static unsafe class ChocoboRaceDriver
         var max = Math.Clamp(Cfg.PreferredLaneMax - 1, min, last);
         var minLateral = ChocoboRaceTrack.GetLaneLateral(lanes, min, Player.Position);
         var maxLateral = ChocoboRaceTrack.GetLaneLateral(lanes, max, Player.Position);
+        if (Cfg.FreeLane && Cfg.PlannedCorners)
+        {
+            var laneWidth = Math.Clamp(ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position), MinLaneWidth, MaxLaneWidth);
+            var planned = ChocoboRaceCorners.GetTargetLane(lanes, Player.Position, lateral, laneWidth);
+            return planned >= 0 ? ChocoboRaceTrack.GetLaneLateral(lanes, planned, Player.Position) : null;
+        }
+
         if (Cfg.FreeLane)
         {
             var inside = GetInsideLane(lanes);
@@ -680,6 +704,8 @@ internal static unsafe class ChocoboRaceDriver
             return;
         }
 
+        var holdingItem = ChocoboRaceReader.TryGetDirector(out var director) && director->HeldItem != 0;
+        var coffer = Cfg.ClearItemSlot && holdingItem && IsCofferAhead(CofferClearRange);
         var slots = hotbars->PetHotbar.Slots;
         for (var i = 0; i < slots.Length; i++)
         {
@@ -692,8 +718,8 @@ internal static unsafe class ChocoboRaceDriver
             var isItem = slot.CommandType == RaptureHotbarModule.HotbarSlotType.ChocoboRaceItem;
             var isAbility = slot.CommandType == RaptureHotbarModule.HotbarSlotType.ChocoboRaceAbility;
             if (isItem
-                    ? Cfg.ExcludedItems.Contains(slot.CommandId) || !ShouldUseItem(slot.CommandId, racer)
-                    : !isAbility || !Cfg.UseAbilities || Cfg.ExcludedAbilities.Contains(slot.CommandId) || !ShouldUseAbility(slot.CommandId, racer))
+                    ? Cfg.ExcludedItems.Contains(slot.CommandId) || !(coffer || ShouldUseItem(slot.CommandId, racer))
+                    : !isAbility || !Cfg.UseAbilities || Cfg.ExcludedAbilities.Contains(slot.CommandId) || !ShouldUseAbility(slot.CommandId, racer, holdingItem, coffer))
             {
                 continue;
             }
@@ -711,8 +737,21 @@ internal static unsafe class ChocoboRaceDriver
         }
     }
 
+    // A treasure coffer within `range` yalms ahead. Only one race item can be held, so a coffer reached while holding
+    // one gives nothing.
+    private static bool IsCofferAhead(float range)
+    {
+        if (!ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes))
+        {
+            return false;
+        }
+
+        var coffers = Svc.Objects.Where(o => o.BaseId.EqualsAny(ChocoboRaceTrack.FlyingTreasures)).Select(o => o.Position).ToArray();
+        return coffers.Length > 0 && ChocoboRaceTrack.GetTargetsAhead(lanes, Player.Position, coffers).Any(t => t.Gap <= range);
+    }
+
     // Ability rules and stamina item rules from wahcobo by wah.
-    private static bool ShouldUseAbility(uint abilityId, RaceChocoboDirector.Racer racer)
+    private static bool ShouldUseAbility(uint abilityId, RaceChocoboDirector.Racer racer, bool holdingItem, bool cofferAhead)
     {
         if (!ChocoboRaceTrack.IsActiveAbility(abilityId))
         {
@@ -725,6 +764,8 @@ internal static unsafe class ChocoboRaceDriver
         {
             >= 1 and <= 3 => stamina < 40 || progress > 60,
             >= 4 and <= 6 => stamina < 60,
+            >= 7 and <= 9 when Cfg.SaveEsuna => ChocoboRaceReader.HasStatus(racer, Lamed) || ChocoboRaceReader.HasStatus(racer, Heavy) ||
+                                                (ChocoboRaceReader.HasStatus(racer, Distracted) && holdingItem && (cofferAhead || IsCofferAhead(CofferClearRange * 2f))),
             >= 7 and <= 9 => Enfeebled.Any(status => ChocoboRaceReader.HasStatus(racer, status)),
             >= 10 and <= 12 => ChocoboRaceReader.HasStatus(racer, Heavy) || stamina < 60,
             >= 13 and <= 15 => ChocoboRaceReader.HasStatus(racer, Frenzied) || stamina < 60,
@@ -743,6 +784,8 @@ internal static unsafe class ChocoboRaceDriver
         var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
         return itemId switch
         {
+            1 when Cfg.ClearItemSlot => stamina <= 90, // Choco Potion restores 10%
+            2 when Cfg.ClearItemSlot => !ChocoboRaceReader.HasStatus(racer, Tireless) && !ChocoboRaceReader.HasStatus(racer, SuperSprint), // Stamina Tablet: no drain for 10 s
             1 => stamina < 85,
             2 => stamina < 60,
             3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || CurrentLane < 0 ||

@@ -45,6 +45,7 @@ public partial class PluginUI
         SaucyTheme.DrawCard(GamesStrings.Pacing, null, DrawChocoboRacePacing);
         SaucyTheme.DrawCard(GamesStrings.Items, null, DrawChocoboRaceItems);
         SaucyTheme.DrawCard(GamesStrings.Abilities, null, DrawChocoboRaceAbilities);
+        SaucyTheme.DrawCard("Racing tweaks", null, DrawChocoboRaceTweaks);
         if (C.ShowDebugUi)
         {
             SaucyTheme.DrawCard("Debug", null, DrawChocoboRaceDebug);
@@ -170,6 +171,41 @@ public partial class PluginUI
 
         Widgets.HelpMarker(GamesStrings.SaucyTriesToStayInOrBetweenTheseLanes);
 
+    }
+
+    private static void DrawChocoboRaceTweaks()
+    {
+        var alwaysAccelerate = RaceCfg.AlwaysAccelerate;
+        if (Widgets.SwitchRow("Always accelerate", ref alwaysAccelerate,
+                "Accelerate the whole race instead of pacing stamina. Coasting saves some stamina but costs more time than it saves. Turn off to use the pacing settings below."))
+        {
+            RaceCfg.AlwaysAccelerate = alwaysAccelerate;
+            C.Save();
+        }
+
+        var plannedCorners = RaceCfg.PlannedCorners;
+        if (Widgets.SwitchRow("Planned corners", ref plannedCorners,
+                "With no preferred lane: move to the inside of each corner before it starts and hold it through the corner. Panels, coffers, hazards and racers still come first."))
+        {
+            RaceCfg.PlannedCorners = plannedCorners;
+            C.Save();
+        }
+
+        var clearItemSlot = RaceCfg.ClearItemSlot;
+        if (Widgets.SwitchRow("Keep the item slot free", ref clearItemSlot,
+                "Use Choco Potions and Stamina Tablets at once, and use whatever item is held before reaching a treasure coffer, since a coffer gives nothing while an item is held."))
+        {
+            RaceCfg.ClearItemSlot = clearItemSlot;
+            C.Save();
+        }
+
+        var saveEsuna = RaceCfg.SaveEsuna;
+        if (Widgets.SwitchRow("Save Choco Esuna", ref saveEsuna,
+                "Use Choco Esuna on Lamed or Heavy, or on Distracted when holding an item near a coffer, instead of on the first enfeeblement (such as Frenzied)."))
+        {
+            RaceCfg.SaveEsuna = saveEsuna;
+            C.Save();
+        }
     }
 
     private static void DrawChocoboRacePacing()
