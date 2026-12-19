@@ -10,6 +10,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 
 namespace Saucy.ChocoboRacing;
@@ -17,9 +18,12 @@ namespace Saucy.ChocoboRacing;
 internal static unsafe class ChocoboRaceLog
 {
     private const int AfterRaceMs = 20000;
+    private const float RacerRange = 15f;  // yalms: other racers logged with their statuses, to find what hits this one
+    private const float ObjectRange = 12f; // yalms: any other object logged, such as a Briar Caltrop's ring
 
     private static readonly StringBuilder Lines = new();
     private static (bool Left, bool Right, int Turn) lastTurn;
+    private static string? savedPath; // the log is saved when the chocobo finishes, and the results added later
 
     public static void RequestChocobo()
     {
@@ -33,13 +37,29 @@ internal static unsafe class ChocoboRaceLog
     {
         Lines.Clear();
         lastTurn = default;
+        savedPath = null;
     }
 
     public static void Record()
     {
         if (!C.ShowDebugUi || !ChocoboRaceReader.TryGetDirector(out var director) ||
-            director->State != RaceChocoboDirector.RaceState.Racing ||
-            !ChocoboRaceReader.TryGetLocalRacer(out var racer) || racer.HasFinished)
+            !ChocoboRaceReader.TryGetLocalRacer(out var racer))
+        {
+            return;
+        }
+
+        // Saved at the finish line, so the race is kept even if Saucy is stopped before the results.
+        if (racer.HasFinished)
+        {
+            if (Lines.Length > 0 && savedPath == null)
+            {
+                savedPath = Save();
+            }
+
+            return;
+        }
+
+        if (director->State != RaceChocoboDirector.RaceState.Racing)
         {
             return;
         }
@@ -59,44 +79,92 @@ internal static unsafe class ChocoboRaceLog
             Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette} rankGoal {cfg.RankGoal}"));
             Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
             Lines.AppendLine("# before " + DescribeChocobo());
-            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near");
+            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects");
         }
 
         var near = string.Join(' ', Svc.Objects
             .Where(o => (o.ObjectKind == ObjectKind.EventObj && Player.DistanceTo(o) < 4f) || (ChocoboRaceTrack.IsHazard(o) && Player.DistanceTo(o) < 8f))
             .Select(o => o.ObjectKind == ObjectKind.EventObj ? $"{o.BaseId}" : $"npc{((IBattleNpc)o).NameId}"));
+        // Other racers close by: index:distance:statuses:stamina.
+        var racers = new StringBuilder();
+        for (var i = 0; i < director->RacerCount; i++)
+        {
+            if (i == director->LocalRacerIndex)
+            {
+                continue;
+            }
+
+            ref var other = ref director->Racers[i];
+            var distance = Vector3.Distance(other.Position, racer.Position);
+            if (distance < RacerRange)
+            {
+                racers.Append(Invariant($"{(racers.Length > 0 ? " " : "")}{i}:{distance:F1}:{other.StatusFlags:X}:{other.Stamina:F2}"));
+            }
+        }
+
+        // Every other object close by that the columns above leave out: kind:id:distance.
+        var objects = string.Join(' ', Svc.Objects
+            .Where(o => o.BaseId != ChocoboRaceTrack.RacingChocoboDataId && o.Address != (Player.Object?.Address ?? 0) &&
+                        !(o.ObjectKind == ObjectKind.EventObj && Player.DistanceTo(o) < 4f) && !(ChocoboRaceTrack.IsHazard(o) && Player.DistanceTo(o) < 8f) &&
+                        Player.DistanceTo(o) < ObjectRange)
+            .Select(o => Invariant($"{o.ObjectKind}:{o.BaseId}:{Player.DistanceTo(o):F1}")));
         var steer = ChocoboRaceDriver.State;
         var target = steer?.Target is { } aim ? Invariant($"{aim:F2}") : "";
         var stopsAt = steer is { } state ? Invariant($"{state.Rest:F2}") : "";
-        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near}"));
+        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects}"));
     }
 
+    // At the results: adds every racer's place and time to the log saved at the finish line.
     public static void Finish()
     {
-        if (Lines.Length == 0 || !ChocoboRaceReader.TryGetDirector(out var director))
+        if (!ChocoboRaceReader.TryGetDirector(out var director))
         {
             return;
         }
 
+        var path = savedPath ?? (Lines.Length > 0 ? Save() : null);
+        savedPath = null;
+        if (path == null)
+        {
+            return;
+        }
+
+        var results = new StringBuilder();
         for (var i = 0; i < director->RacerCount; i++)
         {
             ref var racer = ref director->Racers[i];
-            Lines.AppendLine(Invariant($"# racer {i}{(i == director->LocalRacerIndex ? " (you)" : "")} place={ChocoboRaceReader.GetPlace(racer)} time={racer.FinishTime} stamina={racer.Stamina:F3}"));
+            results.AppendLine(Invariant($"# racer {i}{(i == director->LocalRacerIndex ? " (you)" : "")} place={ChocoboRaceReader.GetPlace(racer)} time={racer.FinishTime} stamina={racer.Stamina:F3}"));
         }
 
         try
         {
-            var folder = Directory.CreateDirectory(Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "RaceLogs"));
-            var path = Path.Combine(folder.FullName, $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.csv");
-            File.WriteAllText(path, Lines.ToString());
+            File.AppendAllText(path, results.ToString());
             _ = new TickScheduler(() => AppendChocobo(path), AfterRaceMs);
         }
         catch (Exception e)
         {
             Svc.Log.Error(e, "[ChocoboRacing] Could not write the race log");
         }
+    }
 
-        Lines.Clear();
+    private static string? Save()
+    {
+        try
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "RaceLogs"));
+            var path = Path.Combine(folder.FullName, $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.csv");
+            File.WriteAllText(path, Lines.ToString());
+            return path;
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Error(e, "[ChocoboRacing] Could not write the race log");
+            return null;
+        }
+        finally
+        {
+            Lines.Clear();
+        }
     }
 
     private static void AppendChocobo(string path)
