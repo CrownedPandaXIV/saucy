@@ -125,7 +125,7 @@ internal static unsafe class ChocoboRaceDriver
     private static (float Lateral, float Speed, long At)? drift;
     private static (ulong Id, bool Bad, int DodgeLane)? commitment;
     private static bool steeringForPickup; // this frame's target is a panel or coffer: steer to it in yalms, not lanes
-    private static (ulong Id, uint BaseId, float Closest, float LateralThen, float Target)? pickup; // for the race log
+    private static (ulong Id, uint BaseId, float Closest, float LateralThen, float Target, float Height)? pickup; // for the race log
 
     public static bool IsPausedForManualInput => !EzThrottler.Check("Saucy.ChocoboRacing.ManualInput");
 
@@ -149,12 +149,19 @@ internal static unsafe class ChocoboRaceDriver
     // For the race log: the items and abilities used since the log last took them, as item:id or ability:id.
     internal static readonly List<string> Used = [];
 
-    // For the race log: each panel or coffer gone for, once passed, as baseId:closest:lateral:target, with the closest
-    // distance across the ground in yalms and where across the track (in lanes) the chocobo and the pickup were then.
+    // For the race log: each panel or coffer gone for, once passed, as baseId:closest:lateral:target:height, with the
+    // closest distance across the ground in yalms, where across the track (in lanes) the chocobo and the pickup were
+    // then, and how far above the chocobo the pickup was then, in yalms.
     internal static readonly List<string> Passed = [];
 
-    // For the race log: the panel or coffer being gone for now, as baseId:distance.
+    // For the race log: the panel or coffer being gone for now, as baseId:distance:height:air, with the distance across
+    // the ground and the height above the chocobo in yalms, and air 1 when Saucy counts it as floating (one to jump for).
     public static string Pickup { get; private set; } = "";
+
+    // For the race log: jumps since the log last took them, as want:distance when Saucy decides to jump (distance to the
+    // coffer in yalms, straight line) and sent when the jump goes to the game.
+    internal static readonly List<string> Jumps = [];
+    private static bool pickupInAir;
 
     private static string steerReason = "";
 
@@ -259,6 +266,7 @@ internal static unsafe class ChocoboRaceDriver
         settleUntil = 0;
         commitment = null;
         steeringForPickup = false;
+        pickupInAir = false;
         pickup = null;
         Pickup = "";
         insideLane = -1;
@@ -310,6 +318,7 @@ internal static unsafe class ChocoboRaceDriver
             {
                 jumpWanted = false;
                 director->SendEventCommand(JumpCommand);
+                AddJump("sent");
             }
         }
         catch (Exception ex)
@@ -621,13 +630,22 @@ internal static unsafe class ChocoboRaceDriver
         return target;
     }
 
+    private static void AddJump(string entry)
+    {
+        Jumps.Add(entry);
+        if (Jumps.Count > 20)
+        {
+            Jumps.RemoveAt(0); // the log is off, so nothing takes them
+        }
+    }
+
     // Follows the panel or coffer being gone for, for the race log: how close the chocobo gets to it, and where.
     private static void TrackPickup(List<List<Vector3>> lanes, float lateral)
     {
         var current = commitment is { Bad: false } kept ? kept.Id : (ulong?)null;
         if (pickup is { } done && done.Id != current)
         {
-            Passed.Add(FormattableString.Invariant($"{done.BaseId}:{done.Closest:F2}:{done.LateralThen:F2}:{done.Target:F2}"));
+            Passed.Add(FormattableString.Invariant($"{done.BaseId}:{done.Closest:F2}:{done.LateralThen:F2}:{done.Target:F2}:{done.Height:F1}"));
             if (Passed.Count > 20)
             {
                 Passed.RemoveAt(0); // the log is off, so nothing takes them
@@ -645,16 +663,17 @@ internal static unsafe class ChocoboRaceDriver
         var position = Player.Position;
         var distance = Vector2.Distance(new Vector2(position.X, position.Z), new Vector2(obj.Position.X, obj.Position.Z)); // coffers float
         var target = ChocoboRaceTrack.TryGetLateral(lanes, obj.Position, out var across) ? across : float.NaN;
+        var height = obj.Position.Y - position.Y;
         if (pickup is not { } tracked || tracked.Id != id)
         {
-            pickup = (id, obj.BaseId, distance, lateral, target);
+            pickup = (id, obj.BaseId, distance, lateral, target, height);
         }
         else if (distance < tracked.Closest)
         {
-            pickup = tracked with { Closest = distance, LateralThen = lateral, Target = target };
+            pickup = tracked with { Closest = distance, LateralThen = lateral, Target = target, Height = height };
         }
 
-        Pickup = FormattableString.Invariant($"{obj.BaseId}:{distance:F1}");
+        Pickup = FormattableString.Invariant($"{obj.BaseId}:{distance:F1}:{height:F1}:{(pickupInAir ? 1 : 0)}");
     }
 
     // The nearest racer close by with a caltrop winding up or its ring out, and where across the track to go to keep
@@ -915,9 +934,11 @@ internal static unsafe class ChocoboRaceDriver
 
     private static void Jump(bool inAir, float distance)
     {
+        pickupInAir = inAir;
         if (inAir && distance < 7f + Cfg.PingCorrection && EzThrottler.Throttle("Saucy.ChocoboRacing.Jump", 1000))
         {
             jumpWanted = true;
+            AddJump(FormattableString.Invariant($"want:{distance:F1}"));
         }
     }
 
