@@ -592,6 +592,9 @@ internal static unsafe class ChocoboRaceDriver
     {
         var now = Environment.TickCount64;
         var closing = WatchRacerAhead(lanes, currentLane, now);
+        // Before anything that returns early, such as dodging a purple or red panel: the caltrop rule reads these gaps,
+        // and while they were not followed it went by old ones.
+        TrackRacerGaps(lanes, currentLane, now);
         steeringForPickup = false;
         var target = ChooseTarget(lanes, lateral, out var committed);
         TrackPickup(lanes, lateral);
@@ -601,7 +604,6 @@ internal static unsafe class ChocoboRaceDriver
             return target;
         }
 
-        TrackRacerGaps(lanes, currentLane, now);
         // A caltrop ring drains more stamina in 3 seconds than a panel or coffer is worth, so it comes before pickups
         // and passing. The ring follows the racer who used it, so the way out is across the track, away from them.
         if (Cfg.DodgeCaltrops && GetCaltropEscape(lanes, currentLane, lateral, narrow) is { } escape)
