@@ -562,7 +562,9 @@ internal static unsafe class ChocoboRaceDriver
         }
 
         var target = ChooseSteerTarget(lanes, currentLane, lateral, narrow);
-        return narrow && target is { } aim ? Math.Clamp(aim, 1f, lanes.Count - 2f) : target;
+        // A panel or coffer is always on the track, so it is gone for even in an edge lane: one at the edge where a
+        // narrow stretch widens was missed while the chocobo was held a lane in until 1.4 seconds before it.
+        return narrow && !steeringForPickup && target is { } aim ? Math.Clamp(aim, 1f, lanes.Count - 2f) : target;
     }
 
     private static float? ChooseSteerTarget(List<List<Vector3>> lanes, int currentLane, float lateral, bool narrow)
