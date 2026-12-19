@@ -53,6 +53,8 @@ internal static unsafe class ChocoboRaceDriver
     private const float CaltropTrackRange = 15f; // yalms: racers this close have their gap along the track followed
     private const float MinOpeningSpeed = 0.3f;  // yalms a second: a racer ahead pulling away this fast is not dodged
     private const float CaltropClearance = 7f;   // yalms across the track to keep from that racer; the ring reached at least 5
+    private const float CaltropReach = 5f;       // yalms: this chocobo's own Briar Caltrop is only used with a racer this close...
+    private const float KeepingPace = 1f;        // ...whose gap along the track changes slower than this, in yalms a second
     private const float PassedBy = 1.5f; // yalms past the racer at which the pass is over
     private const float CrowdRange = 10f;
     private const long GoAroundCommitMs = 2500;
@@ -110,6 +112,7 @@ internal static unsafe class ChocoboRaceDriver
     private static ulong? watched; // the nearest racer ahead in this lane, with its gap over the last moment
     private static readonly List<(float Gap, long At)> WatchedGaps = [];
     private static readonly (float Gap, long At, float? Opening)[] RacerGaps = new (float, long, float?)[16]; // by racer index
+    private static readonly float?[] RacerGapNow = new float?[16]; // the gap to each racer close by now; null when further off
     private static (int Racer, float Side)? caltropDodge; // the side of the racer with the caltrop that the dodge keeps to
     private static Command? steering;
     private static long steeringSince;
@@ -267,6 +270,7 @@ internal static unsafe class ChocoboRaceDriver
         WatchedGaps.Clear();
         Blocker = null;
         Array.Clear(RacerGaps);
+        Array.Clear(RacerGapNow);
         caltropDodge = null;
         settleUntil = 0;
         commitment = null;
@@ -597,6 +601,7 @@ internal static unsafe class ChocoboRaceDriver
             return target;
         }
 
+        TrackRacerGaps(lanes, currentLane, now);
         // A caltrop ring drains more stamina in 3 seconds than a panel or coffer is worth, so it comes before pickups
         // and passing. The ring follows the racer who used it, so the way out is across the track, away from them.
         if (Cfg.DodgeCaltrops && GetCaltropEscape(lanes, currentLane, lateral, narrow) is { } escape)
@@ -714,9 +719,6 @@ internal static unsafe class ChocoboRaceDriver
             return null;
         }
 
-        var now = Environment.TickCount64;
-        var lane = lanes[Math.Clamp(currentLane, 0, lanes.Count - 1)];
-        var mine = ChocoboRaceTrack.GetDistanceAlong(lane, Player.Position);
         var nearest = CaltropWatchRange;
         var caster = -1;
         var casterLateral = 0f;
@@ -728,31 +730,13 @@ internal static unsafe class ChocoboRaceDriver
             }
 
             var other = director->Racers[i];
+            if (RacerGapNow[i] is not { } gap || !other.HasStatus(CaltropThrownRow) && !other.HasStatus(CaltropRingRow))
+            {
+                continue;
+            }
+
             var distance = Vector3.Distance(other.Position, Player.Position);
-            if (distance > CaltropTrackRange)
-            {
-                RacerGaps[i] = default;
-                continue;
-            }
-
-            // The gap along the track, and how fast it grows, measured over about half a second.
-            var gap = ChocoboRaceTrack.GetDistanceAlong(lane, other.Position) - mine;
-            ref var tracked = ref RacerGaps[i];
-            if (tracked.At == 0)
-            {
-                tracked = (gap, now, null);
-            }
-            else if (now - tracked.At >= ClosingWindowMs)
-            {
-                tracked = (gap, now, (gap - tracked.Gap) * 1000f / (now - tracked.At));
-            }
-
-            if (!other.HasStatus(CaltropThrownRow) && !other.HasStatus(CaltropRingRow))
-            {
-                continue;
-            }
-
-            var pullingAway = gap > 0f && tracked.Opening >= MinOpeningSpeed;
+            var pullingAway = gap > 0f && RacerGaps[i].Opening >= MinOpeningSpeed;
             if (distance < nearest && !pullingAway && ChocoboRaceTrack.TryGetLateral(lanes, other.Position, out var across))
             {
                 nearest = distance;
@@ -779,6 +763,62 @@ internal static unsafe class ChocoboRaceDriver
         var aim = Math.Clamp(casterLateral + dodge.Side * CaltropClearance / laneWidth, 0f, last);
         // Already further out than that: stay there rather than drift back towards them.
         return (caster, dodge.Side > 0f ? Math.Max(aim, lateral) : Math.Min(aim, lateral));
+    }
+
+    // Follows the gap along the track to each racer close by, and how fast it grows, measured over about half a second.
+    private static void TrackRacerGaps(List<List<Vector3>> lanes, int currentLane, long now)
+    {
+        if (!ChocoboRaceReader.TryGetDirector(out var director))
+        {
+            return;
+        }
+
+        var lane = lanes[Math.Clamp(currentLane, 0, lanes.Count - 1)];
+        var mine = ChocoboRaceTrack.GetDistanceAlong(lane, Player.Position);
+        for (var i = 0; i < director->RacerCount && i < RacerGaps.Length; i++)
+        {
+            var other = director->Racers[i];
+            if (i == director->LocalRacerIndex || Vector3.Distance(other.Position, Player.Position) > CaltropTrackRange)
+            {
+                RacerGaps[i] = default;
+                RacerGapNow[i] = null;
+                continue;
+            }
+
+            var gap = ChocoboRaceTrack.GetDistanceAlong(lane, other.Position) - mine;
+            RacerGapNow[i] = gap;
+            ref var tracked = ref RacerGaps[i];
+            if (tracked.At == 0)
+            {
+                tracked = (gap, now, null);
+            }
+            else if (now - tracked.At >= ClosingWindowMs)
+            {
+                tracked = (gap, now, (gap - tracked.Gap) * 1000f / (now - tracked.At));
+            }
+        }
+    }
+
+    // A racer close enough to be in this chocobo's own caltrop ring when it comes out, 3 seconds after it is used. The
+    // ring follows this chocobo, so a racer falling behind or pulling away fast is out of it by then: racers within 6
+    // yalms when it was used were 6 to 7 yalms off when the ring came out.
+    private static bool IsRacerKeepingPace()
+    {
+        if (!ChocoboRaceReader.TryGetDirector(out var director))
+        {
+            return false;
+        }
+
+        for (var i = 0; i < director->RacerCount && i < RacerGaps.Length; i++)
+        {
+            if (RacerGapNow[i] != null && RacerGaps[i].Opening is { } opening && MathF.Abs(opening) < KeepingPace &&
+                Vector3.Distance(director->Racers[i].Position, Player.Position) <= CaltropReach)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Keeps track of the nearest racer ahead in this lane and returns how fast this chocobo is closing on it, in yalms
@@ -1092,7 +1132,7 @@ internal static unsafe class ChocoboRaceDriver
             3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || CurrentLane < 0 ||
                  !ChocoboRaceTrack.IsRacerAhead(lanes[CurrentLane], Player.Position, 6f),
             5 or 6 or 9 => ChocoboRaceReader.GetPlace(racer) > 1, // Bacchus's Water, Graviball, Choco Meteor
-            7 => Svc.Objects.Count(o => o.BaseId == ChocoboRaceTrack.RacingChocoboDataId && Player.DistanceTo(o) < 6f) > 1, // Briar Caltrop
+            7 => IsRacerKeepingPace(), // Briar Caltrop; with a coffer ahead it is used anyway to free the slot
             10 => ChocoboRaceReader.TryGetRacerAhead(out var ahead) && ahead.Stamina > racer.Stamina, // Stamina Swapper
             11 => ChocoboRaceReader.TryGetDirector(out var director) && ChocoboRaceReader.GetPlace(racer) < director->RacerCount, // Spiderweb
             _ => true
