@@ -77,6 +77,7 @@ internal static unsafe class ChocoboRaceDriver
     private const uint Lamed = 633;
     private const uint Distracted = 635;
     private const float CofferClearRange = 25f; // yalms before a treasure coffer to use the held item
+    private const float NarrowTrackWidth = 6f; // yalms between the outer lanes below which the track counts as narrow
     private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
 
@@ -493,7 +494,22 @@ internal static unsafe class ChocoboRaceDriver
         _ => 0
     };
 
+    // On a narrow stretch (the Costa del Sol pier, for one) a single tap crosses a whole lane, so passing and aiming for
+    // the edge lanes put the chocobo into the wall. There it does not pass, and keeps a lane away from either wall.
     private static float? GetSteerTarget(List<List<Vector3>> lanes, int currentLane, float lateral)
+    {
+        var narrow = Cfg.CarefulWhenNarrow && lanes.Count > 2 &&
+                     ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position) * (lanes.Count - 1) < NarrowTrackWidth;
+        if (narrow)
+        {
+            goAroundLane = -1;
+        }
+
+        var target = ChooseSteerTarget(lanes, currentLane, lateral, narrow);
+        return narrow && target is { } aim ? Math.Clamp(aim, 1f, lanes.Count - 2f) : target;
+    }
+
+    private static float? ChooseSteerTarget(List<List<Vector3>> lanes, int currentLane, float lateral, bool narrow)
     {
         var target = ChooseTarget(lanes, lateral, out var committed);
         if (committed)
@@ -511,7 +527,7 @@ internal static unsafe class ChocoboRaceDriver
             return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
         }
 
-        if (currentLane >= 0 && ChocoboRaceTrack.IsRacerAhead(lanes[currentLane], Player.Position, BlockRange))
+        if (!narrow && currentLane >= 0 && ChocoboRaceTrack.IsRacerAhead(lanes[currentLane], Player.Position, BlockRange))
         {
             goAroundLane = Beside(lanes, currentLane);
             goAroundUntil = now + GoAroundCommitMs;

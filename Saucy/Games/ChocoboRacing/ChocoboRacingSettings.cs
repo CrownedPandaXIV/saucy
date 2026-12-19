@@ -52,4 +52,6 @@ public class ChocoboRacingSettings
     public bool ClearItemSlot { get; set; } = true;
     // Keep Choco Esuna for Lamed and Heavy (and Distracted with an item to use) instead of the first enfeeblement.
     public bool SaveEsuna { get; set; } = true;
+    // On narrow stretches (under 6 yalms wide), do not pass racers and keep a lane away from the walls.
+    public bool CarefulWhenNarrow { get; set; } = true;
 }

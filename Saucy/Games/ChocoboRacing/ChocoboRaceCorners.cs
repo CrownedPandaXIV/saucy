@@ -23,6 +23,7 @@ internal static class ChocoboRaceCorners
     private const float DefaultSpeed = 11f;      // yalms/s, from race logs; used until the chocobo's speed is measured
     private const int SearchSegments = 90;       // lane segments searched ahead of the last match when profiling
     private const float PassLookAhead = 20f;     // yalms ahead a corner counts when choosing which side to pass on
+    private const float MaxWidthChange = 0.3f;   // the share the track may widen or narrow over a window and still be a corner
 
     private static readonly Dictionary<List<List<Vector3>>, int[]> Profiles = [];
 
@@ -184,10 +185,11 @@ internal static class ChocoboRaceCorners
 
         // How far along each lane is level with each sample point of the middle lane.
         var along = new float[lanes.Count][];
+        var cumulatives = new float[lanes.Count][];
         for (var i = 0; i < lanes.Count; i++)
         {
             var lane = lanes[i];
-            var cumulative = Cumulate(lane);
+            var cumulative = cumulatives[i] = Cumulate(lane);
             along[i] = new float[samples];
             var cursor = -1;
             for (var k = 0; k < samples; k++)
@@ -228,7 +230,9 @@ internal static class ChocoboRaceCorners
                 max = Math.Max(max, length);
             }
 
-            if (valid && max - min >= MinBend)
+            // Where the lanes spread apart or come together (the Costa del Sol finish), their lengths differ without any
+            // bend, so that is not a corner.
+            if (valid && max - min >= MinBend && !IsFanning(lanes, cumulatives, along, k))
             {
                 profile[k] = shortest;
             }
@@ -277,6 +281,24 @@ internal static class ChocoboRaceCorners
         }
 
         return profile;
+    }
+
+    private static bool IsFanning(List<List<Vector3>> lanes, float[][] cumulatives, float[][] along, int k)
+    {
+        var first = lanes[0];
+        var last = lanes[^1];
+        var firstCumulative = cumulatives[0];
+        var lastCumulative = cumulatives[^1];
+        float Width(int sample)
+        {
+            var a = PointAlong(first, firstCumulative, along[0][sample]);
+            var b = PointAlong(last, lastCumulative, along[^1][sample]);
+            return new Vector2(b.X - a.X, b.Z - a.Z).Length();
+        }
+
+        var start = Width(k);
+        var end = Width(k + WindowSamples);
+        return MathF.Abs(end - start) > MaxWidthChange * Math.Max(Math.Min(start, end), 1f);
     }
 
     private static float[] Cumulate(List<Vector3> lane)

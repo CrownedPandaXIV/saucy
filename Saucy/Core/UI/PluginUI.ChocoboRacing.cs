@@ -206,6 +206,14 @@ public partial class PluginUI
             RaceCfg.SaveEsuna = saveEsuna;
             C.Save();
         }
+
+        var carefulWhenNarrow = RaceCfg.CarefulWhenNarrow;
+        if (Widgets.SwitchRow("Careful on narrow stretches", ref carefulWhenNarrow,
+                "Where the track is under 6 yalms wide, such as the pier at the end of Costa del Sol, don't pass racers and stay a lane away from the walls. Dodging and pickups still work."))
+        {
+            RaceCfg.CarefulWhenNarrow = carefulWhenNarrow;
+            C.Save();
+        }
     }
 
     private static void DrawChocoboRacePacing()
