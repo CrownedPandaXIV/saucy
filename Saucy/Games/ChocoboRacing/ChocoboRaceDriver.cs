@@ -41,7 +41,12 @@ internal static unsafe class ChocoboRaceDriver
 
     private const float SprintBudget = 100f;
     private const float ConserveBudget = 88f;
-    private const float BlockRange = 9f;
+    private const float BlockRange = 9f; // yalms: a side lane to pass in is one with no racer this far ahead
+    private const float PassRange = 5f; // yalms: a racer ahead in this lane is only passed once this close...
+    private const float MinClosingSpeed = 0.3f; // ...and only while this chocobo is gaining on it, in yalms a second
+    private const float WatchRange = 12f; // yalms: a racer ahead is watched from here on, so its speed is known in time
+    private const long ClosingWindowMs = 500; // the gap's change is measured over about this long
+    private const float PassedBy = 1.5f; // yalms past the racer at which the pass is over
     private const float CrowdRange = 10f;
     private const long GoAroundCommitMs = 2500;
     private const long DriveStaleMs = 500;
@@ -90,6 +95,9 @@ internal static unsafe class ChocoboRaceDriver
     private static bool sprinting;
     private static int goAroundLane = -1;
     private static long goAroundUntil;
+    private static ulong? passing; // the racer being passed
+    private static ulong? watched; // the nearest racer ahead in this lane, with its gap over the last moment
+    private static readonly List<(float Gap, long At)> WatchedGaps = [];
     private static Command? steering;
     private static long steeringSince;
     private static float steeringFromSpeed;
@@ -121,6 +129,14 @@ internal static unsafe class ChocoboRaceDriver
         float Lateral, float? Target, float Rest, int Steering, int ServerTurn, bool Sliding, string Reason, ulong? ObjectId, bool ObjectBad);
 
     public static SteerState? State { get; private set; }
+
+    // For the race log: the racer ahead in this lane (or the one being passed), its gap and how fast it is closing.
+    internal readonly record struct BlockerState(Vector3 Position, float Gap, float? Closing, bool Passing);
+
+    public static BlockerState? Blocker { get; private set; }
+
+    // For the race log: the items and abilities used since the log last took them, as item:id or ability:id.
+    internal static readonly List<string> Used = [];
 
     private static string steerReason = "";
 
@@ -216,6 +232,10 @@ internal static unsafe class ChocoboRaceDriver
         sprinting = false;
         goAroundLane = -1;
         goAroundUntil = 0;
+        passing = null;
+        watched = null;
+        WatchedGaps.Clear();
+        Blocker = null;
         settleUntil = 0;
         commitment = null;
         insideLane = -1;
@@ -503,6 +523,7 @@ internal static unsafe class ChocoboRaceDriver
         if (narrow)
         {
             goAroundLane = -1;
+            passing = null;
         }
 
         var target = ChooseSteerTarget(lanes, currentLane, lateral, narrow);
@@ -511,6 +532,8 @@ internal static unsafe class ChocoboRaceDriver
 
     private static float? ChooseSteerTarget(List<List<Vector3>> lanes, int currentLane, float lateral, bool narrow)
     {
+        var now = Environment.TickCount64;
+        var closing = WatchRacerAhead(lanes, currentLane, now);
         var target = ChooseTarget(lanes, lateral, out var committed);
         if (committed)
         {
@@ -518,19 +541,32 @@ internal static unsafe class ChocoboRaceDriver
             return target;
         }
 
-        var now = Environment.TickCount64;
-        // The go-around lane stays the target until the time is up, even once the chocobo is nearest to it. Dropping it
-        // halfway across sent the chocobo back, as the racer being passed also counts as ahead in the lane next to it.
+        // The go-around lane stays the target until the time is up or the racer is passed, even once the chocobo is
+        // nearest to it. Dropping it halfway across sent the chocobo back, as the racer being passed also counts as ahead
+        // in the lane next to it; once this chocobo is past it, it counts as ahead nowhere.
         if (goAroundLane >= 0 && goAroundLane < lanes.Count && now < goAroundUntil)
         {
-            steerReason = $"Going around a racer (lane {goAroundLane + 1})";
-            return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
+            var passed = passing is { } id ? ChocoboRaceTrack.GetRacerGap(lanes[goAroundLane], Player.Position, id) : null;
+            if (passed is { } gap)
+            {
+                Blocker = new BlockerState(gap.Position, gap.Gap, null, true);
+            }
+
+            if (passed is { Gap: > -PassedBy })
+            {
+                steerReason = $"Going around a racer (lane {goAroundLane + 1})";
+                return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
+            }
         }
 
-        if (!narrow && currentLane >= 0 && ChocoboRaceTrack.IsRacerAhead(lanes[currentLane], Player.Position, BlockRange))
+        goAroundLane = -1;
+        passing = null;
+        // Only a racer close ahead that this chocobo is gaining on is passed: one as fast or faster is no hold-up.
+        if (!narrow && watched is { } blocker && Blocker is { Passing: false, Gap: <= PassRange } && closing >= MinClosingSpeed)
         {
             goAroundLane = Beside(lanes, currentLane);
             goAroundUntil = now + GoAroundCommitMs;
+            passing = blocker;
             steerReason = $"Going around a racer (lane {goAroundLane + 1})";
             return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
         }
@@ -538,6 +574,41 @@ internal static unsafe class ChocoboRaceDriver
         steerReason = Cfg.FreeLane && Cfg.PlannedCorners ? ChocoboRaceCorners.Reason
             : target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
         return target;
+    }
+
+    // Keeps track of the nearest racer ahead in this lane and returns how fast this chocobo is closing on it, in yalms
+    // a second, or null until that is known.
+    private static float? WatchRacerAhead(List<List<Vector3>> lanes, int currentLane, long now)
+    {
+        var ahead = currentLane >= 0 ? ChocoboRaceTrack.GetRacerAhead(lanes[currentLane], Player.Position, WatchRange) : null;
+        if (ahead is not { } racer)
+        {
+            watched = null;
+            WatchedGaps.Clear();
+            Blocker = null;
+            return null;
+        }
+
+        if (watched != racer.Id)
+        {
+            watched = racer.Id;
+            WatchedGaps.Clear();
+        }
+
+        WatchedGaps.Add((racer.Gap, now));
+        WatchedGaps.RemoveAll(sample => now - sample.At > ClosingWindowMs * 2);
+        float? closing = null;
+        for (var i = WatchedGaps.Count - 1; i >= 0; i--)
+        {
+            if (now - WatchedGaps[i].At >= ClosingWindowMs)
+            {
+                closing = (WatchedGaps[i].Gap - racer.Gap) * 1000f / (now - WatchedGaps[i].At);
+                break;
+            }
+        }
+
+        Blocker = new BlockerState(racer.Position, racer.Gap, closing, false);
+        return closing;
     }
 
     // The lane next to this one to pass in: one with no racer ahead if there is one, otherwise towards the middle.
@@ -749,6 +820,12 @@ internal static unsafe class ChocoboRaceDriver
             fixed (RaptureHotbarModule.HotbarSlot* pointer = &slot)
             {
                 hotbars->ExecuteSlot(pointer);
+            }
+
+            Used.Add($"{(isItem ? coffer ? "item(coffer)" : "item" : "ability")}:{slot.CommandId}");
+            if (Used.Count > 20)
+            {
+                Used.RemoveAt(0); // the log is off, so nothing takes them
             }
         }
     }

@@ -31,6 +31,8 @@ internal static class ChocoboRaceCorners
     private static long lastPositionAt;
     private static float speed = DefaultSpeed;
 
+    public static float Speed => speed; // yalms/s, smoothed
+
     public static string Reason { get; private set; } = "";
 
     public static void Reset()

@@ -36,6 +36,7 @@ internal static unsafe class ChocoboRaceLog
     public static void Reset()
     {
         Lines.Clear();
+        ChocoboRaceDriver.Used.Clear();
         lastTurn = default;
         savedPath = null;
     }
@@ -78,14 +79,23 @@ internal static unsafe class ChocoboRaceLog
             var cfg = C.ChocoboRacing;
             Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette} rankGoal {cfg.RankGoal}"));
             Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
+            Lines.AppendLine(Invariant($"# tweaks alwaysAccelerate={cfg.AlwaysAccelerate} plannedCorners={cfg.PlannedCorners} clearItemSlot={cfg.ClearItemSlot} saveEsuna={cfg.SaveEsuna} carefulWhenNarrow={cfg.CarefulWhenNarrow} useAbilities={cfg.UseAbilities}"));
+            Lines.AppendLine("# racers: index:distance:statuses:stamina:gap:lane (gap along the track, negative when behind; lane from 0)");
+            Lines.AppendLine("# blocker: index:gap:closing, the nearest racer ahead in this lane and how fast this chocobo gains on it (yalms/s); P once it is being passed");
+            Lines.AppendLine("# used: items and abilities Saucy used since the last row; item(coffer) is an item used to free the slot for a chest");
             Lines.AppendLine("# before " + DescribeChocobo());
-            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects");
+            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,target,stopsAt,reason,near,racers,objects,speed,width,blocker,used");
         }
 
         var near = string.Join(' ', Svc.Objects
             .Where(o => (o.ObjectKind == ObjectKind.EventObj && Player.DistanceTo(o) < 4f) || (ChocoboRaceTrack.IsHazard(o) && Player.DistanceTo(o) < 8f))
             .Select(o => o.ObjectKind == ObjectKind.EventObj ? $"{o.BaseId}" : $"npc{((IBattleNpc)o).NameId}"));
-        // Other racers close by: index:distance:statuses:stamina.
+        // Other racers close by: index:distance:statuses:stamina:gap:lane.
+        var hasLanes = ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes);
+        var ownLane = ChocoboRaceDriver.CurrentLane;
+        var mine = hasLanes && ownLane >= 0 && ownLane < lanes.Count ? ChocoboRaceTrack.GetDistanceAlong(lanes[ownLane], racer.Position) : float.NaN;
+        string Gap(Vector3 position) => float.IsNaN(mine) ? "" : Invariant($"{ChocoboRaceTrack.GetDistanceAlong(lanes[ownLane], position) - mine:F1}");
+        string Lane(Vector3 position) => hasLanes ? $"{ChocoboRaceTrack.GetClosestLaneIndex(lanes, position, out _)}" : "";
         var racers = new StringBuilder();
         for (var i = 0; i < director->RacerCount; i++)
         {
@@ -98,7 +108,7 @@ internal static unsafe class ChocoboRaceLog
             var distance = Vector3.Distance(other.Position, racer.Position);
             if (distance < RacerRange)
             {
-                racers.Append(Invariant($"{(racers.Length > 0 ? " " : "")}{i}:{distance:F1}:{other.StatusFlags:X}:{other.Stamina:F2}"));
+                racers.Append(Invariant($"{(racers.Length > 0 ? " " : "")}{i}:{distance:F1}:{other.StatusFlags:X}:{other.Stamina:F2}:{Gap(other.Position)}:{Lane(other.Position)}"));
             }
         }
 
@@ -108,10 +118,32 @@ internal static unsafe class ChocoboRaceLog
                         !(o.ObjectKind == ObjectKind.EventObj && Player.DistanceTo(o) < 4f) && !(ChocoboRaceTrack.IsHazard(o) && Player.DistanceTo(o) < 8f) &&
                         Player.DistanceTo(o) < ObjectRange)
             .Select(o => Invariant($"{o.ObjectKind}:{o.BaseId}:{Player.DistanceTo(o):F1}")));
+        var width = hasLanes && lanes.Count > 1 ? Invariant($"{ChocoboRaceTrack.GetLaneWidth(lanes, racer.Position) * (lanes.Count - 1):F1}") : "";
+        var blocker = "";
+        if (ChocoboRaceDriver.Blocker is { } block)
+        {
+            // The racer is found by its position, as the driver knows it by its object.
+            var index = -1;
+            var nearest = 2f;
+            for (var i = 0; i < director->RacerCount; i++)
+            {
+                var d = Vector3.Distance(director->Racers[i].Position, block.Position);
+                if (i != director->LocalRacerIndex && d < nearest)
+                {
+                    nearest = d;
+                    index = i;
+                }
+            }
+
+            blocker = Invariant($"{index}:{block.Gap:F1}:{(block.Closing is { } closing ? Invariant($"{closing:F2}") : "")}{(block.Passing ? ":P" : "")}");
+        }
+
+        var used = string.Join(' ', ChocoboRaceDriver.Used);
+        ChocoboRaceDriver.Used.Clear();
         var steer = ChocoboRaceDriver.State;
         var target = steer?.Target is { } aim ? Invariant($"{aim:F2}") : "";
         var stopsAt = steer is { } state ? Invariant($"{state.Rest:F2}") : "";
-        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects}"));
+        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{target},{stopsAt},{steer?.Reason},{near},{racers},{objects},{ChocoboRaceCorners.Speed:F2},{width},{blocker},{used}"));
     }
 
     // At the results: adds every racer's place and time to the log saved at the finish line.

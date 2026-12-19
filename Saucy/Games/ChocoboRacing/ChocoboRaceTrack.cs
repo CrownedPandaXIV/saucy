@@ -221,6 +221,41 @@ internal static class ChocoboRaceTrack
         return result;
     }
 
+    // The nearest other racer ahead along this lane and within 1.6 y of it: its object id, position and gap along the lane.
+    public static (ulong Id, Vector3 Position, float Gap)? GetRacerAhead(List<Vector3> lane, Vector3 from, float range)
+    {
+        var self = Player.Object?.EntityId;
+        var mine = float.NaN;
+        (ulong Id, Vector3 Position, float Gap)? nearest = null;
+        foreach (var obj in Svc.Objects)
+        {
+            if (obj.BaseId != RacingChocoboDataId || obj.OwnerId == self)
+            {
+                continue;
+            }
+
+            if (float.IsNaN(mine))
+            {
+                mine = DistanceAlongLane(lane, from);
+            }
+
+            var gap = DistanceAlongLane(lane, obj.Position) - mine;
+            if (gap > 0f && gap <= range && DistanceToLane(lane, obj.Position) <= 1.6f && (nearest == null || gap < nearest.Value.Gap))
+            {
+                nearest = (obj.GameObjectId, obj.Position, gap);
+            }
+        }
+
+        return nearest;
+    }
+
+    // How far a racer is ahead along this lane, negative once it is behind; null once it is gone.
+    public static (Vector3 Position, float Gap)? GetRacerGap(List<Vector3> lane, Vector3 from, ulong id)
+    {
+        var obj = Svc.Objects.FirstOrDefault(o => o.GameObjectId == id);
+        return obj == null ? null : (obj.Position, DistanceAlongLane(lane, obj.Position) - DistanceAlongLane(lane, from));
+    }
+
     public static bool IsRacerAhead(List<Vector3> lane, Vector3 from, float range)
     {
         var self = Player.Object?.EntityId;
